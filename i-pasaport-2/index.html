@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Obi Turizm – Pasaport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+input,select,button{font:inherit}
+.ct{max-width:1240px;margin:0 auto}
+.lb{margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.h2{margin:0;font-size:clamp(32px,3.6vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.nl{position:relative;padding:12px 2px}
+.nl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nl:hover::after{transform:scaleX(1)}
+.bt{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;cursor:pointer}
+.bt:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.cb{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,border-color .3s;cursor:pointer}
+.cb:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.tk{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.tk:hover{transform:translateY(-8px);box-shadow:0 34px 50px -30px rgba(20,35,75,.55)}
+:focus-visible{outline:3px solid #2B5BD7;outline-offset:2px}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes stamp{from{opacity:0;transform:scale(1.8) rotate(-20deg)}}
+@keyframes swA{from{opacity:0;transform:translateX(20px)}}
+@keyframes swB{from{opacity:0;transform:translateX(20px)}}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>#ust{overflow-x:clip}</style>
+</head>
+<body>
+<div id="kok"></div>
+<template id="sablon"><div lang="tr" style="min-height: 100vh; display: flex; flex-direction: column; font-family: 'Archivo', system-ui, sans-serif; color: #14234B; background: #EEF1F6; font-size: 16px">
+
+<header id="ust" style="background-color: #14234B; color: #fff; padding: 0 32px; background-image: repeating-radial-gradient(circle at 88% 35%, rgba(255,255,255,.055) 0 1px, transparent 1px 15px)">
+<div class="ct">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.16)">
+<a href="#ust" style="display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: .05em"><span aria-hidden="true" style="width: 14px; height: 14px; background: #D4252A; transform: rotate(45deg)"></span>OBİ TURİZM</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; font-weight: 500">
+<a class="nl" href="#turlar">Turlar</a>
+<a class="nl" href="#vize">Vize evrakları</a>
+<a class="nl" href="#randevu">Randevu</a>
+<a class="nl" href="#sss">SSS</a>
+<a class="nl" href="#iletisim">İletişim</a>
+</div>
+</nav>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center; padding: 76px 0 100px">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<p class="lb" style="color: #B8C2DC; animation: up .8s both">TÜRSAB A Grubu · Belge no 1288 · IATA üyesi</p>
+<h1 style="margin: 0; font-size: clamp(44px, 5.6vw, 82px); line-height: .98; font-weight: 800; letter-spacing: -.025em; animation: up .9s .08s both">1989'dan beri dünyayı turluyoruz.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D5DCEE; max-width: 520px; animation: up .9s .16s both">Yurt dışı turunuzu seçin, gideceğiniz ülkenin vize evraklarını tek tek görün, randevunuzu bize bırakın.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; animation: up .9s .24s both">
+<a class="bt" href="#turlar" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; background: #D4252A; color: #fff; font-weight: 600; border-radius: 6px">Turları keşfet</a>
+<a class="bt" href="#vize" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; border: 1px solid rgba(255,255,255,.55); color: #fff; font-weight: 600; border-radius: 6px">Vize evraklarını gör</a>
+</div>
+</div>
+<div aria-hidden="true" style="justify-self: center; width: min(440px, 100%); background-color: #EEF1F6; background-image: repeating-linear-gradient(135deg, rgba(20,35,75,.06) 0 1px, transparent 1px 9px); color: #14234B; border-radius: 16px; padding: 28px; transform: rotate(3deg); box-shadow: 0 44px 80px -30px rgba(0,0,0,.65); display: flex; flex-direction: column; gap: 22px; animation: up 1s .2s both; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+<div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .14em; color: #4A5677"><span>VİZELER · VISAS</span><span>07</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+<div style="aspect-ratio: 1; border: 4px double #C01F24; color: #C01F24; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transform: rotate(-10deg); animation: stamp .45s .9s both"><span style="font-size: 12px; letter-spacing: .16em">AMSTERDAM</span><span style="font-size: 44px; font-weight: 500; line-height: 1">NL</span><span style="font-size: 12px; letter-spacing: .16em">GİRİŞ</span></div>
+<div style="aspect-ratio: 1; border: 3px solid #14234B; color: #14234B; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transform: rotate(6deg); animation: stamp .45s 1.15s both"><span style="font-size: 12px; letter-spacing: .16em">ATİNA</span><span style="font-size: 44px; font-weight: 500; line-height: 1">GR</span><span style="font-size: 12px; letter-spacing: .16em">GİRİŞ</span></div>
+<div style="aspect-ratio: 1; border: 3px dashed #2B5BD7; color: #2B5BD7; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transform: rotate(8deg); animation: stamp .45s 1.4s both"><span style="font-size: 12px; letter-spacing: .16em">HANOİ</span><span style="font-size: 44px; font-weight: 500; line-height: 1">VN</span><span style="font-size: 12px; letter-spacing: .16em">GİRİŞ</span></div>
+<div style="align-self: center; border: 4px double #C01F24; color: #C01F24; border-radius: 6px; padding: 14px 8px; text-align: center; font-size: 19px; letter-spacing: .1em; line-height: 1.3; transform: rotate(-7deg); animation: stamp .45s 1.65s both">VİZE<br>ONAYLANDI</div>
+</div>
+<div style="font-size: 13px; letter-spacing: .12em; white-space: nowrap; overflow: hidden; color: #4A5677">P&lt;TUROBI&lt;&lt;TURIZM&lt;&lt;&lt;1989&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+</div>
+</div>
+</div>
+</header>
+
+<section id="turlar" style="padding: 100px 32px">
+<div class="ct" style="display: flex; flex-direction: column; gap: 44px">
+<div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+<p class="lb" style="color: #C01F24">01 — Yurt dışı turları</p>
+<h2 class="h2">Rotanız hazır, bileti kesmek size kalıyor.</h2>
+</div>
+<a class="nl" href="#iletisim" style="font-weight: 600">Diğer rotalar için bize yazın →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 24px">
+<sc-for list="{{tours}}" as="t" hint-placeholder-count="3">
+<div class="rv" style="display: flex">
+<article class="tk" style="flex: 1; background: #fff; border-radius: 16px; display: flex; flex-direction: column; border: 1px solid #D5DBE8">
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+<p class="lb" style="color: #C01F24">{{t.tag}}</p>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em">{{t.title}}</h3>
+<p style="margin: 0; color: #4A5677; line-height: 1.55">{{t.desc}}</p>
+</div>
+<div style="border-top: 2px dashed #C3CBDD; padding: 20px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div class="lb" style="color: #4A5677; display: flex; flex-direction: column; gap: 4px; font-size: 12px"><span>Tarih · {{t.date}}</span><span>Kişi başı · {{t.price}}</span></div>
+<a class="bt" href="#iletisim" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #14234B; color: #fff; font-weight: 600; border-radius: 6px">Satın al</a>
+</div>
+</article>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="vize" style="background: #fff; padding: 100px 32px">
+<div class="ct" style="display: flex; flex-direction: column; gap: 44px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+<p class="lb" style="color: #C01F24">02 — Vize evrakları</p>
+<h2 class="h2">Ülkenizi seçin, evrak listeniz açılsın.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 40px; align-items: start">
+<div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(124px, 100%), 1fr)); gap: 14px">
+<sc-for list="{{countries}}" as="c" hint-placeholder-count="8">
+<button class="cb" type="button" onClick="{{c.pick}}" aria-pressed="{{c.active}}" style="min-height: 116px; border-radius: 14px; border: 2px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; text-align: left">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 30px; font-weight: 500; line-height: 1">{{c.code}}</span>
+<span style="font-size: 15px; font-weight: 600">{{c.name}}</span>
+</button>
+</sc-for>
+</div>
+<div style="background-color: #EEF1F6; background-image: repeating-linear-gradient(135deg, rgba(20,35,75,.05) 0 1px, transparent 1px 9px); border-radius: 18px; padding: 36px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; animation: {{anim}} .5s cubic-bezier(.2,.8,.2,1) both">
+<h3 style="margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -.02em">{{curName}}</h3>
+<span class="lb" style="border: 2px solid #C01F24; color: #C01F24; padding: 6px 12px; border-radius: 4px; transform: rotate(-3deg)">{{curType}}</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="8">
+<li style="display: flex; gap: 16px; padding: 13px 0; border-top: 1px solid #CBD2E2; animation: {{d.anim}} .5s {{d.delay}} cubic-bezier(.2,.8,.2,1) both">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #C01F24; font-size: 14px; padding-top: 3px">{{d.n}}</span>
+<span style="line-height: 1.5">{{d.t}}</span>
+</li>
+</sc-for>
+</ol>
+<div style="background: #14234B; color: #fff; border-radius: 14px; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="lb" style="color: #B8C2DC; font-size: 12px">{{curName}} temsilcisi</span>
+<strong style="font-size: 20px">{{repName}}</strong>
+<span style="color: #D5DCEE; font-size: 15px; line-height: 1.5">{{repPhone}}<br>{{repMail}}</span>
+</div>
+<a class="bt" href="#randevu" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #D4252A; color: #fff; font-weight: 600; border-radius: 6px">Randevu al</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="randevu" style="background-color: #14234B; color: #fff; padding: 100px 32px; background-image: repeating-radial-gradient(circle at 10% 80%, rgba(255,255,255,.05) 0 1px, transparent 1px 15px)">
+<div class="ct" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center">
+<div class="rv" style="display: flex; flex-direction: column; gap: 22px">
+<p class="lb" style="color: #B8C2DC">03 — Vize randevusu</p>
+<h2 class="h2">Randevunuzu biz alalım.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #D5DCEE; max-width: 480px">Formu doldurun; ülke temsilciniz sizi arayıp uygun günü birlikte belirlesin.</p>
+<ol style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 16px; align-items: baseline"><span class="lb" style="color: #FF8A80">01</span><span>Formu doldurun.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span class="lb" style="color: #FF8A80">02</span><span>Temsilciniz arar, evraklarınızı kontrol eder.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span class="lb" style="color: #FF8A80">03</span><span>Randevu gününde dosyanız hazır olur.</span></li>
+</ol>
+</div>
+<div class="rv" style="background: #EEF1F6; color: #14234B; border-radius: 18px; padding: 36px">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Ad soyad<input type="text" style="min-height: 50px; border: 1px solid #8D99B8; border-radius: 8px; padding: 0 14px; background: #fff; color: #14234B"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Telefon<input type="tel" style="min-height: 50px; border: 1px solid #8D99B8; border-radius: 8px; padding: 0 14px; background: #fff; color: #14234B"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Ülke<select value="{{sel}}" onChange="{{onSel}}" style="min-height: 50px; border: 1px solid #8D99B8; border-radius: 8px; padding: 0 10px; background: #fff; color: #14234B"><option value="NL">Hollanda</option><option value="DE">Almanya</option><option value="FR">Fransa</option><option value="IT">İtalya</option><option value="ES">İspanya</option><option value="GR">Yunanistan</option><option value="GB">İngiltere</option><option value="US">ABD</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Tercih edilen tarih<input type="date" style="min-height: 50px; border: 1px solid #8D99B8; border-radius: 8px; padding: 0 14px; background: #fff; color: #14234B"></label>
+<button class="bt" type="button" onClick="{{send}}" style="grid-column: 1 / -1; min-height: 56px; border: 0; background: #D4252A; color: #fff; font-weight: 600; font-size: 17px; border-radius: 8px">Randevu talebi gönder</button>
+</div>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; animation: up .6s both">
+<span class="lb" style="border: 4px double #C01F24; color: #C01F24; padding: 10px 16px; border-radius: 6px; transform: rotate(-4deg); animation: stamp .45s .2s both">Talep alındı</span>
+<h3 style="margin: 8px 0 0; font-size: 30px; font-weight: 800">Talebiniz bize ulaştı.</h3>
+<p style="margin: 0; line-height: 1.55; color: #4A5677">{{curName}} temsilciniz en kısa sürede sizi arayacak.</p>
+<button class="bt" type="button" onClick="{{reset}}" style="min-height: 48px; padding: 0 22px; border: 2px solid #14234B; background: transparent; color: #14234B; font-weight: 600; border-radius: 6px">Yeni talep oluştur</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="sss" style="padding: 100px 32px">
+<div class="ct" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 44px 56px; align-items: start">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px">
+<p class="lb" style="color: #C01F24">04 — Sıkça sorulan sorular</p>
+<h2 class="h2">Yola çıkmadan önce merak edilenler.</h2>
+</div>
+<div class="rv" style="display: flex; flex-direction: column; border-bottom: 1px solid #C3CBDD">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+<div style="border-top: 1px solid #C3CBDD">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.exp}}" style="width: 100%; min-height: 72px; padding: 18px 0; border: 0; background: transparent; color: #14234B; display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left; font-size: 19px; font-weight: 600; cursor: pointer">
+<span>{{f.q}}</span>
+<span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #14234B; display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; transition: transform .4s cubic-bezier(.2,.8,.2,1); transform: {{f.rot}}">+</span>
+</button>
+<div style="display: grid; grid-template-rows: {{f.rows}}; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1)">
+<div style="overflow: hidden"><p style="margin: 0; padding: 0 54px 24px 0; line-height: 1.6; color: #4A5677">{{f.a}}</p></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer id="iletisim" style="flex-grow: 1; background: #0D1836; color: #fff; padding: 76px 32px 40px">
+<div class="ct" style="display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 800; font-size: 22px; letter-spacing: .05em">OBİ TURİZM</span>
+<span style="color: #B8C2DC; line-height: 1.55">Obi Turizm Tic. Ltd. Şti.<br>1989'dan beri, TÜRSAB A Grubu 1288</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="lb" style="color: #B8C2DC; font-size: 12px">Adres</span>
+<span style="line-height: 1.55">Kocatepe Mah. Cumhuriyet Cad. Gezi Apt. No: 9/1 D: 4, Taksim – Beyoğlu, İstanbul</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="lb" style="color: #B8C2DC; font-size: 12px; padding-bottom: 4px">İletişim</span>
+<a class="nl" href="tel:+902122569015" style="align-self: flex-start">+90 (212) 256 90 15</a>
+<a class="nl" href="tel:+905547190977" style="align-self: flex-start">+90 (554) 719 09 77</a>
+<a class="nl" href="mailto:bilet@obiturizm.com.tr" style="align-self: flex-start">bilet@obiturizm.com.tr</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="lb" style="color: #B8C2DC; font-size: 12px; padding-bottom: 4px">Sosyal medya</span>
+<a class="nl" href="#" style="align-self: flex-start">Instagram</a>
+<a class="nl" href="#" style="align-self: flex-start">Facebook</a>
+<a class="nl" href="#" style="align-self: flex-start">LinkedIn</a>
+<a class="nl" href="https://wa.me/905547190977" style="align-self: flex-start">WhatsApp</a>
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,.16); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #B8C2DC; font-size: 14px">
+<span>© 2026 Obi Turizm Tic. Ltd. Şti.</span>
+<span aria-hidden="true" style="font-family: 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .12em">P&lt;TUROBI&lt;&lt;TURIZM&lt;&lt;&lt;1989</span>
+</div>
+</div>
+</footer>
+
+</div></template>
+<script>
+/* Küçük şablon çalıştırıcı: {{değer}}, <sc-for>, <sc-if>, onClick ve onChange */
+class DCLogic { constructor() { this.props = {}; this.state = {}; } setState(s) { Object.assign(this.state, s); this.ciz(); } }
+function baslat(Sinif) {
+  const c = new Sinif(), kok = document.getElementById('kok'), sablon = document.getElementById('sablon').content;
+  const bul = (yol, d) => yol.trim().split('.').reduce((o, k) => o == null ? o : o[k], d);
+  const tek = /^\{\{([^}]+)\}\}$/, doldur = (s, d) => s.replace(/\{\{([^}]+)\}\}/g, (_, y) => bul(y, d) ?? '');
+  const kur = (n, d, ust) => {
+    if (n.nodeType === 3) return ust.append(doldur(n.data, d));
+    if (n.nodeType !== 1) return;
+    const deger = a => bul(n.getAttribute(a).match(tek)[1], d);
+    if (n.localName === 'sc-for') return deger('list').forEach(x => { const alt = Object.create(d); alt[n.getAttribute('as')] = x; n.childNodes.forEach(k => kur(k, alt, ust)); });
+    if (n.localName === 'sc-if') { if (deger('value')) n.childNodes.forEach(k => { const once = ust.childNodes.length; kur(k, d, ust); for (const y of [...ust.childNodes].slice(once)) y._kosul = n.getAttribute('value'); }); return; }
+    const e = n.cloneNode(false); e._olay = {};
+    for (const { name, value } of [...n.attributes]) {
+      if (/^on/.test(name)) { e.removeAttribute(name); e._olay[name] = deger(name); }
+      else if (value.includes('{{')) e.setAttribute(name, doldur(value, d));
+    }
+    n.childNodes.forEach(k => kur(k, d, e)); ust.append(e);
+  };
+  const bagla = e => { for (const o in e._olay || {}) e[o] = e._olay[o]; if (e.localName === 'select' && e.getAttribute('value')) e.value = e.getAttribute('value'); e.childNodes.forEach(bagla); };
+  /* Eski ağacı yerinde günceller; geçişler ve yazılan metin korunur */
+  const esle = (eski, yeni) => {
+    const a = [...eski.childNodes], b = [...yeni.childNodes];
+    b.forEach((y, i) => {
+      const x = a[i];
+      if (!x) return eski.append(y);
+      if (x.nodeName !== y.nodeName || x._kosul !== y._kosul) return x.replaceWith(y);
+      if (x.nodeType === 3) { if (x.data !== y.data) x.data = y.data; return; }
+      for (const { name, value } of [...y.attributes]) if (x.getAttribute(name) !== value) x.setAttribute(name, value);
+      x._olay = y._olay; esle(x, y);
+    });
+    a.slice(b.length).forEach(x => x.remove());
+  };
+  c.ciz = () => { const y = document.createElement('div'); const d = c.renderVals(); sablon.childNodes.forEach(n => kur(n, d, y)); esle(kok, y); bagla(kok); };
+  c.ciz();
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const sel = st.sel || 'NL';
+const open = st.open === undefined ? 0 : st.open;
+const flip = !!st.flip;
+const S = ['Pasaport: dönüşten sonra en az 3 ay geçerli, en az 2 boş sayfalı', '2 adet biyometrik fotoğraf (35×45 mm, beyaz fon)', 'Doldurulmuş ve imzalanmış Schengen başvuru formu', 'En az 30.000 € teminatlı seyahat sağlık sigortası', 'Gidiş-dönüş uçak rezervasyonu', 'Otel rezervasyonu veya davet mektubu', 'Son 3 aya ait kaşeli, imzalı banka hesap dökümü', 'İşveren yazısı, SGK dökümü ve son 3 ayın maaş bordrosu', 'Tam vukuatlı nüfus kayıt örneği'];
+const UK = ['Pasaport ve varsa eski pasaportlar', 'Çevrim içi doldurulmuş başvuru formunun çıktısı', 'Son 6 aya ait banka hesap dökümü', 'İşveren yazısı ve son 3 ayın maaş bordrosu', 'SGK hizmet dökümü', 'Konaklama ve seyahat planı', 'Tam vukuatlı nüfus kayıt örneği', 'Türkçe belgelerin İngilizce tercümeleri'];
+const US = ['Pasaport ve varsa eski pasaportlar', 'DS-160 başvuru formu onay sayfası', 'Vize ücreti ödeme makbuzu', 'Mülakat randevusu onay sayfası', '1 adet 5×5 cm fotoğraf (beyaz fon)', 'Mali durumu gösteren belgeler (banka dökümü, tapu, ruhsat)', 'İşveren yazısı veya öğrenci belgesi'];
+const C = [['NL', 'Hollanda', 'Schengen · C tipi', S], ['DE', 'Almanya', 'Schengen · C tipi', S], ['FR', 'Fransa', 'Schengen · C tipi', S], ['IT', 'İtalya', 'Schengen · C tipi', S], ['ES', 'İspanya', 'Schengen · C tipi', S], ['GR', 'Yunanistan', 'Schengen · C tipi', S], ['GB', 'İngiltere', 'Standard Visitor', UK], ['US', 'ABD', 'B1/B2 ziyaretçi', US]];
+const F = [['Vize başvurusuna ne kadar önce başlamalıyım?', 'Schengen başvuruları seyahat tarihinden en erken 6 ay önce yapılabilir. Randevu yoğunluğu nedeniyle planınız netleşir netleşmez bize ulaşmanızı öneririz.'], ['Vize randevusunu siz mi alıyorsunuz?', 'Evet. Randevu formunu doldurmanız yeterli; ülke temsilciniz sizi arar, uygun tarihi birlikte belirler ve evraklarınızı başvurudan önce kontrol eder.'], ['Her ülkenin evrak listesi farklı mı?', 'Evet. Schengen ülkelerinin listeleri birbirine yakındır; İngiltere ve ABD başvuruları farklı form ve belgeler ister. Vize evrakları bölümünde ülkenizi seçip listeyi görebilirsiniz.'], ['Vizem reddedilirse ne olur?', 'Ret gerekçesi size yazılı olarak bildirilir. İtiraz edebilir veya eksikleri tamamlayıp yeniden başvurabilirsiniz. Konsolosluk harcı iade edilmez.'], ['Tur fiyatına vize dahil mi?', 'Vizenin fiyata dahil olup olmadığı her turun detayında belirtilir. Dahil değilse vize işlemlerinizi yine biz yürütebiliriz.']];
+const cur = C.find((c) => c[0] === sel) || C[0];
+const R = { NL: ['Elif Aydın', '11', 'hollanda'], DE: ['Murat Demir', '12', 'almanya'], FR: ['Selin Kaya', '13', 'fransa'], IT: ['Burak Şahin', '14', 'italya'], ES: ['Zeynep Arslan', '15', 'ispanya'], GR: ['Emre Yıldız', '16', 'yunanistan'], GB: ['Deniz Aksoy', '17', 'ingiltere'], US: ['Can Öztürk', '18', 'abd'] };
+const rep = R[sel] || R.NL;
+const anim = flip ? 'swA' : 'swB';
+return {
+sel, anim, repName: rep[0], repPhone: '+90 (212) 256 90 15 · dahili ' + rep[1], repMail: rep[2] + '@obiturizm.com.tr', curName: cur[1], curType: cur[2],
+docs: cur[3].map((t, i) => ({ t, n: String(i + 1).padStart(2, '0'), anim, delay: (i * 45) + 'ms' })),
+countries: C.map((c) => { const on = c[0] === sel; return { code: c[0], name: c[1], active: on, bg: on ? '#D4252A' : '#ffffff', fg: on ? '#ffffff' : '#14234B', bd: on ? '#D4252A' : '#C3CBDD', pick: () => this.setState({ sel: c[0], flip: !flip }) }; }),
+onSel: (e) => this.setState({ sel: e.target.value, flip: !flip }),
+tours: [{ tag: 'Uzak Doğu', title: 'Vietnam – Kamboçya – Laos Turu', desc: 'Üç ülke, tek rota.', date: '12–23 Şubat 2027', price: '2.450 €' }, { tag: 'Yunanistan', title: 'Mega Yunanistan Turu', desc: 'Nea Karvali, Selanik, Meteora, Korint Kanalı, Kavala, İskeçe ve Thassos Adası.', date: '23–27 Nisan 2027', price: '11.863 TL' }, { tag: 'Yunanistan', title: 'Klasik Yunanistan Turu', desc: '3 gece 5 gün, 3 yıldızlı otelde konaklama.', date: '9–13 Nisan 2027', price: '12.850 TL' }],
+faqs: F.map((f, i) => ({ q: f[0], a: f[1], exp: i === open, rows: i === open ? '1fr' : '0fr', rot: i === open ? 'rotate(45deg)' : 'rotate(0deg)', toggle: () => this.setState({ open: i === open ? -1 : i }) })),
+sent: !!st.sent, notSent: !st.sent,
+send: () => this.setState({ sent: true }),
+reset: () => this.setState({ sent: false })
+};
+}
+}
+baslat(Component);
+</script>
+</body>
+</html>
