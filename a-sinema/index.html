@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Obi Turizm | Turlar ve uçak biletleri, Taksim</title>
+<meta name="description" content="Taksim’deki seyahat acentanız: yurtiçi ve yurtdışı turlar, uçak bileti, transfer, araç ve özel jet kiralama.">
+<script>
+document.documentElement.classList.add('js');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('hareket');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&amp;family=Sofia+Sans:wght@400..800&amp;display=swap">
+<style>
+:root{
+  --gece:#06203f;--lacivert:#093062;--gok:#e3eff8;--beyaz:#f7fbfe;--kirmizi:#e30613;--gunes:#ffc83d;
+  --egri:cubic-bezier(.7,0,.15,1);--kenar:clamp(20px,3.4vw,64px);--ust:76px;
+  --dev:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 19px/1.5 "Sofia Sans",Arial,sans-serif;color:var(--beyaz);background:var(--gece);overflow-x:clip}
+body.kilit{overflow:hidden}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,.ad,.tel{font-family:var(--dev);font-weight:900;letter-spacing:-.012em;line-height:.86}
+h2{font-size:clamp(60px,9vw,168px);text-wrap:balance}
+:focus-visible{outline:3px solid var(--gunes);outline-offset:3px;box-shadow:0 0 0 3px var(--gece)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.atla{position:fixed;z-index:99;left:12px;top:-80px;background:var(--gunes);color:var(--gece);padding:12px 18px}
+.atla:focus{top:12px}
+.kap{padding-inline:var(--kenar);max-width:1920px;margin-inline:auto}
+.ok{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;flex:none;transition:transform .45s var(--egri)}
+a:hover .ok,button:hover .ok{transform:translateX(5px)}
+.ok.geri{transform:scaleX(-1)}button:hover .ok.geri{transform:scaleX(-1) translateX(5px)}
+
+.dugme{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:12px 26px;border:0;border-radius:3px;background:var(--kirmizi);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .3s var(--egri)}
+.dugme::before{content:"";position:absolute;z-index:-1;inset:0;background:#b8040f;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--egri)}
+.dugme:hover::before{transform:none;transform-origin:left}
+.dugme:active{transform:scale(.97)}
+.dugme.acik{background:var(--beyaz);color:var(--lacivert)}.dugme.acik::before{background:#c5dff2}
+.bag{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;text-decoration:none}
+.bag::after,.menu>a::after,.alt li a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:currentColor;transform-origin:left;transition:transform .45s var(--egri)}
+.bag:hover::after{transform:scaleX(0);transform-origin:right}
+
+/* Üst çubuk: logo hep açık yüzeyde, kaydırınca yüzey bütün çubuğa açılır */
+.ust{position:fixed;z-index:30;inset:0 0 auto;height:var(--ust);color:#fff;transition:color .4s var(--egri)}
+.ust::before{content:"";position:absolute;inset:0;background:var(--beyaz);clip-path:inset(0 calc(100% - var(--kenar) - 236px) 0 0);transition:clip-path .7s var(--egri)}
+.ust.kati{color:var(--lacivert)}.ust.kati::before{clip-path:inset(0)}
+.cubuk{position:relative;height:100%;display:flex;align-items:center;gap:34px;padding-inline:var(--kenar)}
+.logo{display:block;flex:none;width:190px}.logo img{height:auto}
+.menu{margin-left:auto;display:flex;align-items:center;gap:32px;font-weight:600}
+.menu>a,.menu summary{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu>a::after{transform:scaleX(0);transform-origin:right}.menu>a:hover::after{transform:none;transform-origin:left}
+.menu details{position:relative}
+.menu details div{position:absolute;top:60px;left:-20px;width:210px;background:var(--beyaz);color:var(--lacivert);padding:8px 0}
+.menu details div a{display:block;padding:11px 20px;text-decoration:none}.menu details div a:hover{background:var(--gok)}
+.ust .dugme{min-height:46px;padding:8px 20px}
+.menu-ac{display:none}
+
+/* Giriş */
+.sahne{position:relative;height:calc(100vh - 92px);height:calc(100svh - 92px);min-height:560px;max-height:1200px;overflow:hidden;background:var(--gece);touch-action:pan-y;user-select:none}
+.kareler,.kare{position:absolute;inset:0}
+.kare{visibility:hidden;overflow:hidden}
+.kare.var{visibility:visible;z-index:1}.kare.gelen{visibility:visible;z-index:2}
+.sahne::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;background:linear-gradient(to top,rgb(6 32 63/.94) 0,rgb(6 32 63/.72) 24%,rgb(6 32 63/.4) 52%,rgb(6 32 63/.12) 76%,rgb(6 32 63/.5) 100%)}
+.on{position:absolute;z-index:4;inset:auto 0 0;padding:0 var(--kenar) 22px}
+.adlar{display:grid;align-items:end}.adlar>*{grid-area:1/1;min-width:0}
+.adlar h1,.ad{font-size:min(17.6vw,36vh);line-height:.8;white-space:nowrap;margin-left:-.015em}
+.satir{display:block;clip-path:inset(-.16em -.1em -.2em)}
+.satir i{display:inline-block;font-style:normal}
+.ad{visibility:hidden}.ad.var{visibility:visible}
+.h-gizli .satir{visibility:hidden}
+.alt-satir{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:50px}
+.bilgiler{display:grid;flex:1;align-items:center}
+.bilgiler>*{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s var(--egri),visibility 0s .35s}
+.bilgiler>.var{visibility:visible;opacity:1;transition:opacity .6s .35s var(--egri)}
+.bilgi{display:flex;align-items:center;gap:clamp(18px,2.6vw,48px);font-size:22px;font-weight:600}
+.bilgi small{font-size:16px;font-weight:500;margin-left:8px}
+.soz{font-size:22px;font-weight:500;max-width:760px;line-height:1.4}
+.kumanda{display:none;gap:2px;flex:none}.js .kumanda{display:flex}
+.kumanda button{display:grid;place-items:center;width:50px;height:50px;border:0;border-radius:3px;background:rgb(247 251 254/.16);color:#fff;cursor:pointer;transition:transform .3s var(--egri)}
+.kumanda button:hover{background:var(--beyaz);color:var(--lacivert)}
+.kumanda button:active{transform:scale(.94)}
+.kumanda .oynat,.durdu .kumanda .durdur{display:none}.durdu .kumanda .oynat{display:block}
+html:not(.hareket) .duraklat{display:none!important}
+.kucukler{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:24px}
+.kucuk{display:block;color:#fff;text-decoration:none;font-size:16px;font-weight:600}
+.kucuk .cizgi{display:block;height:3px;background:rgb(247 251 254/.38);margin-bottom:8px}
+.kucuk .cizgi i{display:block;height:100%;background:var(--gunes);transform:scaleX(0);transform-origin:left}
+.kucuk .kf{display:block;height:clamp(52px,8.6vh,84px);overflow:hidden;background:var(--lacivert)}
+.kucuk img{transform:scale(1.12);opacity:.72;transition:transform .7s var(--egri),opacity .4s var(--egri)}
+.kucuk:hover img,.kucuk[aria-current] img{transform:none;opacity:1}
+.kucuk .ka{display:block;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.durdu .kucuk[aria-current] .cizgi i{transform:none!important}
+
+.arama{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;background:var(--beyaz);color:var(--lacivert);min-height:92px;padding-left:var(--kenar)}
+.arama>div{min-width:0;display:flex;flex-direction:column;justify-content:center;padding-right:24px}
+.arama>div+div{padding-left:24px;border-left:1px solid #b9cfe1}
+.arama label{font-size:16px;font-weight:500;margin-bottom:-6px}
+.arama select{appearance:none;width:100%;height:44px;border:0;border-radius:0;font-size:21px;font-weight:700;cursor:pointer;text-overflow:ellipsis;padding-right:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23093062' stroke-width='2.5'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") right center/20px no-repeat}
+.arama .dugme{border-radius:0;padding-inline:clamp(30px,4.4vw,80px);font-size:21px}
+
+/* Zemin: gece ile gündüz arasında geçen sabit katman */
+.zemin{position:fixed;z-index:-1;inset:0;background:var(--gok);opacity:0;transition:opacity .8s var(--egri)}
+.gunduz .zemin{opacity:1}
+[data-ton]{background:var(--gece);color:var(--beyaz)}
+[data-ton=gunduz]{background:var(--gok);color:var(--lacivert)}
+.hareket main{color:var(--beyaz);transition:color .8s var(--egri)}
+.hareket .gunduz main{color:var(--lacivert)}
+.hareket main [data-ton]{background:none;color:inherit}
+.bolum{padding-block:clamp(88px,11vw,180px)}
+
+.maske{overflow:hidden}
+.maske>div{height:100%;overflow:hidden;transition:clip-path 1.1s var(--egri) var(--g,0s);clip-path:inset(0)}
+.maske.gizli>div{clip-path:inset(0 0 100% 0)}
+.maske.yandan.gizli>div{clip-path:inset(0 100% 0 0)}
+.hareket [data-kay]{transform:scale(1.16)}
+
+/* Turlar */
+.tur-bas{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 40px}
+.suzgec{display:flex;gap:30px;font-size:22px;font-weight:700}
+.suzgec button{position:relative;min-height:48px;padding:0;border:0;background:none;cursor:pointer}
+.suzgec button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:4px;background:var(--kirmizi);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--egri)}
+.suzgec button:hover::after{transform:scaleX(.35)}.suzgec [aria-pressed=true]::after{transform:none!important}
+.not{margin:26px 0 44px;max-width:760px}
+.turlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 14px;padding-inline:14px}
+.turlar[data-sayi="2"],.turlar[data-sayi="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.turlar[data-sayi="1"]{grid-template-columns:minmax(0,1100px)}
+.tur{position:relative;transform-origin:0 0;scroll-margin-top:100px}
+.tur[hidden]{display:none}
+.tur .maske{aspect-ratio:4/3;background:var(--lacivert)}
+.tur .b{height:100%;transition:transform .9s var(--egri)}.tur:hover .b{transform:scale(1.05)}
+.tur .yazi{display:flex;justify-content:space-between;gap:20px;padding:20px 10px 0}
+.tur h3{font-size:clamp(38px,3.4vw,62px)}
+.tur h3 a{text-decoration:none}.tur h3 a::before{content:"";position:absolute;inset:0;z-index:1}
+.tur h3 a:focus-visible{outline:0;box-shadow:none}.tur:has(a:focus-visible){outline:3px solid var(--gunes);outline-offset:4px}
+.tur li{margin-top:4px}.tur ul{margin-top:12px}
+.fiyat{flex:none;text-align:right;font-size:25px;font-weight:800;line-height:1.15}
+.fiyat small{display:block;font-size:15px;font-weight:500;margin-top:6px}
+.durum:not(:empty){margin-top:44px;font-size:22px;font-weight:600}
+#tum-turlar{margin-top:44px;font-size:22px}
+
+/* Hizmetler: uçak penceresi tam ekrana açılır */
+.pencere{position:relative}
+.pencere .yer h2{max-width:9.5em;padding-block:clamp(88px,10vw,150px) 56px}
+.cam{position:relative;height:min(86vh,900px);overflow:hidden;color:#fff}
+.cam img{position:absolute;inset:0}
+.golge{position:absolute;inset:0;background:linear-gradient(to top,rgb(6 32 63/.88),rgb(6 32 63/.4) 50%,transparent 85%)}
+.cam .metin{position:absolute;inset:auto 0 0;padding:0 var(--kenar) clamp(76px,6vw,84px)}
+.cam h3{font-size:clamp(84px,17vw,300px);line-height:.8}
+.cam p{font-size:22px;font-weight:500;margin:34px 0 22px;max-width:560px}
+.hareket .pencere{height:250vh;height:250svh}
+.hareket .pencere .yer{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hareket .pencere .yer>.kap{height:100%;display:flex;align-items:center}
+.hareket .pencere .yer h2{padding:60px 0 0;max-width:6.2em}
+.hareket .pencere .cam{position:absolute;inset:0;height:auto}
+.hizler{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 14px;padding-top:clamp(80px,9vw,140px)}
+.hiz{display:block;text-decoration:none}
+.hiz .hf{aspect-ratio:3/2;overflow:hidden;background:var(--lacivert)}
+.hiz .hf img{transition:transform .9s var(--egri)}.hiz:hover .hf img{transform:scale(1.05)}
+.hiz h3,.vize h3{font-size:clamp(56px,5.6vw,104px)}
+.hiz h3{margin-top:22px}.hiz p{margin-top:12px}
+.vize{display:flex;align-items:center;justify-content:space-between;gap:24px;text-decoration:none;padding-top:64px;font-size:22px}
+.hizmet-son{padding-bottom:clamp(88px,10vw,160px)}
+
+/* Vize evrakları */
+.v-giris{margin-top:26px;font-size:22px;max-width:700px}
+.v-ulkeler{border:0;margin:clamp(34px,4vw,60px) 0 0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:14px clamp(22px,2.4vw,46px);font:900 clamp(44px,4.9vw,94px)/1 var(--dev);letter-spacing:-.012em}
+.v-ulkeler.cok{font-size:clamp(32px,3vw,54px)}
+.v-sec{position:relative;display:flex;align-items:center;min-height:52px;padding:.06em 0 .16em;cursor:pointer}
+.v-sec input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.v-sec span{opacity:.62;transition:opacity .4s var(--egri)}
+.v-sec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--kirmizi);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--egri)}
+.v-sec:hover span,.v-sec:has(:checked) span{opacity:1}.v-sec:has(:checked)::after{transform:none}
+.v-sec:has(:focus-visible){outline:3px solid var(--gunes);outline-offset:4px}
+.v-alan{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:clamp(40px,6vw,110px);align-items:start;margin-top:clamp(48px,5vw,84px)}
+.v-alan:has(.v-liste[hidden]){grid-template-columns:minmax(0,1fr)}
+.v-liste h3,.v-kisi h3{font-size:clamp(40px,3.6vw,62px)}
+.v-gruplar{border:0;margin:14px 0 0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:700;font-size:20px}
+.v-gruplar p{margin:0}
+.v-evrak{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,56px)}
+.v-evrak div{padding:16px 0 18px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.v-evrak dt{font-weight:700;font-size:20px;line-height:1.3}.v-evrak dd{margin-top:4px;line-height:1.45}
+.v-bos{margin-top:26px;font-size:24px;line-height:1.4;max-width:560px}
+.v-not{margin-top:26px;max-width:720px;font-weight:600}
+.v-kisi{position:sticky;top:104px}
+.v-kisi .v-tel{display:block;width:max-content;max-width:100%;margin:22px 0 20px;font:900 clamp(56px,4.7vw,76px)/.9 var(--dev);text-decoration:none;white-space:nowrap}
+.v-kisi .dugme{width:100%}
+.v-kisi .bag{margin-top:12px;overflow-wrap:anywhere}
+.v-kisi address{font-style:normal;margin-top:8px}
+
+/* Özel tur */
+.ozel{position:relative;overflow:hidden;background:#0b5a66;color:#fff}
+.deniz{position:absolute;inset:-45% 0 0}
+.deniz::after{content:"";position:absolute;inset:0;background:rgb(6 32 63/.5)}
+.ozel .ic{position:relative;display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(40px,6vw,120px);min-height:min(100vh,1000px)}
+.ozel .soz{max-width:none;padding-block:clamp(88px,10vw,160px);align-self:end}
+.ozel h2{font-size:clamp(60px,7.4vw,140px)}
+.ozel .soz p{max-width:520px;margin-top:28px}
+.alanlar{align-self:center;margin-block:80px;background:var(--beyaz);color:var(--lacivert);padding:clamp(24px,3vw,46px);display:grid;gap:24px}
+.alanlar label:not(.onay),.bulten form>label:first-child{font-weight:700;display:block}
+.alanlar input:not([type=checkbox]),.alanlar textarea,.bulten input[type=email]{display:block;width:100%;min-height:54px;margin-top:4px;padding:12px 0;border:0;border-bottom:2px solid #56779a;border-radius:0;background:none;font-size:20px;font-weight:500}
+.alanlar textarea{min-height:104px;resize:vertical}
+::placeholder{color:#4c6681;opacity:1}
+.onay{display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px;cursor:pointer}
+.onay input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--lacivert)}
+.form-durum:empty{display:none}.form-durum{font-weight:600}
+
+/* Aşkabat */
+.askabat h2{font-size:clamp(66px,16vw,310px);line-height:.8;white-space:nowrap}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(32px,5vw,90px);align-items:end;margin-top:clamp(36px,4.5vw,72px)}
+.ask .maske{height:min(74vh,760px);margin-right:calc(var(--kenar)*-1)}
+.ask-metin p{margin-bottom:22px;font-size:20px}.ask-metin .hat{font-weight:700;font-size:22px;line-height:1.35}
+.ask-metin .dugme{margin-bottom:12px}
+
+/* Hakkımızda, iletişim, bülten */
+.hak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,120px);align-items:end}
+.fotolar{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;height:min(80vh,800px)}.fotolar>*{min-height:0}
+.hak p{margin-top:30px;font-size:21px;max-width:600px}
+.kunye{margin:34px 0 20px}
+.kunye div{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.kunye dd{font-weight:700}.kunye a{display:inline-block;padding:10px 0;margin:-10px 0}
+.tel{display:block;width:max-content;max-width:100%;font-size:min(18.5vw,370px);line-height:.8;text-decoration:none;white-space:nowrap;margin:clamp(40px,5vw,80px) 0}
+.ilet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,120px)}
+.ilet address{font-style:normal;font-size:24px;line-height:1.45;margin-bottom:26px}.ilet .kunye{margin:0}
+.bulten,.alt{position:relative;background:var(--beyaz);color:var(--lacivert)}
+.bulten .kap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,120px);align-items:end;padding-block:clamp(64px,7vw,110px)}
+.bulten h2{font-size:clamp(52px,6vw,108px)}.bulten p{margin-top:18px}
+.satir-f{display:flex;gap:16px;align-items:end;margin-bottom:12px}
+.alt .kap{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-block:56px 40px;border-top:1px solid #b9cfe1}
+.alt .logo{width:240px;margin-bottom:18px}.alt h2{font:700 19px/1.3 "Sofia Sans",Arial,sans-serif;margin-bottom:8px;letter-spacing:0}
+.alt li a{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.alt li a::after{transform:scaleX(0);transform-origin:right}.alt li a:hover::after{transform:none;transform-origin:left}
+.alt .son{grid-column:1/-1;font-size:16px}
+.sabit{display:none}
+
+/* Mobil menü */
+.cekmece{position:fixed;inset:0 0 0 auto;margin:0;width:min(88vw,420px);height:100%;max-height:none;max-width:none;border:0;padding:18px 24px;background:var(--beyaz);color:var(--lacivert);transform:translateX(100%);transition:transform .5s var(--egri),display .5s allow-discrete,overlay .5s allow-discrete}
+.cekmece[open]{transform:none}
+@starting-style{.cekmece[open]{transform:translateX(100%)}}
+.cekmece::backdrop{background:rgb(6 32 63/.72)}
+.cekmece .kapat{display:grid;place-items:center;width:48px;height:48px;margin:0 -10px 20px auto;border:0;background:none;cursor:pointer}
+.cekmece a:not(.dugme){display:flex;align-items:center;min-height:62px;font:900 46px/1 var(--dev);text-decoration:none}
+.cekmece .dugme{margin-top:26px;width:100%}
+
+@media(max-width:1080px){.bilgi{font-size:19px;flex-wrap:wrap;gap:4px 24px}.menu,.cubuk{gap:22px}}
+@media(max-width:899px){
+  :root{--ust:62px}
+  body{font-size:18px}
+  .menu,.cubuk>.dugme{display:none}
+  .logo{width:150px}.ust::before{clip-path:inset(0 calc(100% - var(--kenar) - 170px) 0 0)}
+  .menu-ac{display:flex;align-items:center;gap:10px;margin-left:auto;min-height:44px;font-weight:700;text-decoration:none}
+  .sahne{height:100vh;height:100svh;max-height:900px}
+  .sahne::after{background:linear-gradient(to top,rgb(6 32 63/.96) 0,rgb(6 32 63/.8) 34%,rgb(6 32 63/.36) 60%,rgb(6 32 63/.05) 80%,rgb(6 32 63/.45) 100%)}
+  .adlar h1,.ad{font-size:17vw;line-height:.93}
+  .on{padding-bottom:18px}
+  .alt-satir{display:block;margin-top:24px}
+  .soz{font-size:19px}.bilgi{display:block;font-size:19px;line-height:1.45}.bilgi span{display:block}.bilgi .bag{display:none}
+  .kumanda{margin-top:16px}
+  .kucukler{display:flex;gap:8px;margin:16px calc(var(--kenar)*-1) 0;padding:0 var(--kenar) 4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
+  .kucukler li{flex:0 0 124px;min-width:0}.kucuk .ka{white-space:normal;line-height:1.2}.kucuk .kf{height:58px}
+  .arama{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+  .arama>div{padding:14px var(--kenar)!important}.arama>div:first-child{grid-column:1/-1;border-bottom:1px solid #b9cfe1}
+  .arama>div:nth-child(2){border-left:0}
+  .arama .dugme{grid-column:1/-1;min-height:64px}
+  .turlar,.turlar[data-sayi]{grid-template-columns:minmax(0,1fr);padding-inline:0;gap:44px}
+  .tur .yazi{padding-inline:var(--kenar)}
+  .hareket .pencere .yer>.kap{align-items:flex-start}.hareket .pencere .yer h2{padding-top:100px}
+  .hizler{grid-template-columns:minmax(0,1fr)}.hiz .hf{margin-inline:calc(var(--kenar)*-1)}
+  .v-alan{grid-template-columns:minmax(0,1fr)}.v-kisi{position:static;order:-1}.v-kisi .v-tel{margin:14px 0 16px}.v-evrak{grid-template-columns:minmax(0,1fr)}
+  .ozel .ic,.ask,.hak,.ilet,.bulten .kap{grid-template-columns:minmax(0,1fr)}
+  .ozel .ic{gap:0}.ozel .soz{padding-block:260px 36px}.alanlar{margin:0 calc(var(--kenar)*-1)}
+  .ask .maske{order:-1;height:62vh;margin-left:calc(var(--kenar)*-1)}
+  .fotolar{height:400px;gap:8px}
+  .kunye div{grid-template-columns:110px minmax(0,1fr)}
+  .alt .kap{grid-template-columns:1fr 1fr;padding-bottom:110px}.alt .kap>div:first-child{grid-column:1/-1}
+  .sabit{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;transition:transform .5s var(--egri),visibility .5s}
+  .sabit .dugme{border-radius:0;min-height:58px}
+  .js .sabit.sakli{transform:translateY(100%);visibility:hidden}
+}
+@media(max-width:899px) and (max-height:700px){.soz,.bilgi{font-size:17px}.kucuk .kf{height:44px}}
+@media(max-width:360px){.satir-f{display:block}.satir-f .dugme{margin-top:14px;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<div class="zemin" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ok" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol></svg>
+
+<header class="ust"><div class="cubuk">
+  <a class="logo" href="#ana"><img src="https://www.obiturizm.com.tr/uploads/0000/9/2024/10/19/obi-turizm-logo.png" alt="Obi Turizm ana sayfa" width="956" height="261"></a>
+  <nav class="menu" aria-label="Ana menü">
+    <details><summary>Turlar <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="#turlar" data-suz="yurtici">Yurtiçi turlar</a><a href="#turlar" data-suz="yurtdisi">Yurtdışı turlar</a></div></details>
+    <a href="#hizmetler">Hizmetler</a><a href="#vize">Vize</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a>
+  </nav>
+  <a class="dugme" href="#talep">Sizi arayalım</a>
+  <a class="menu-ac" href="#alt">Menü <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></a>
+</div></header>
+<dialog class="cekmece" aria-label="Menü">
+  <button class="kapat" type="button" aria-label="Menüyü kapat"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <nav aria-label="Mobil menü"><a href="#turlar" data-suz="yurtici">Yurtiçi turlar</a><a href="#turlar" data-suz="yurtdisi">Yurtdışı turlar</a><a href="#hizmetler">Hizmetler</a><a href="#vize">Vize</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a><a class="dugme" href="#talep">Sizi arayalım</a></nav>
+</dialog>
+
+<main id="icerik">
+<section class="giris" id="ana">
+  <div class="sahne">
+    <div class="kareler"><div class="kare var"><picture><source media="(max-aspect-ratio:1/1)" srcset="https://images.unsplash.com/photo-1728603980969-d08fa728cd05?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.4&amp;fp-y=.6&amp;w=900&amp;h=1600&amp;q=75&amp;sat=-18"><img src="https://images.unsplash.com/photo-1728603980969-d08fa728cd05?auto=format&amp;fit=crop&amp;w=2400&amp;h=1400&amp;q=78&amp;sat=-18" alt="Çam ormanlı bir burnun önünde, masmavi koyda demirli tekne" fetchpriority="high" draggable="false"></picture></div></div>
+    <div class="on">
+      <div class="adlar"><h1 data-satir="Nereye gitsek?" data-dar="Nereye|gitsek?">Nereye gitsek?</h1></div>
+      <div class="alt-satir">
+        <div class="bilgiler"><p class="soz var">Aklınızdaki yeri söyleyin. Turunuzu, uçak biletinizi ve transferinizi Taksim’deki ofisimiz ayarlasın.</p></div>
+        <div class="kumanda" role="group" aria-label="Tur görüntüleri">
+          <button type="button" class="onc" aria-label="Önceki yer"><svg class="ok geri" aria-hidden="true"><use href="#ok"/></svg></button>
+          <button type="button" class="duraklat" aria-label="Otomatik geçişi duraklat"><svg class="durdur" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="oynat" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 3.5 20 12 7 20.5z"/></svg></button>
+          <button type="button" class="snr" aria-label="Sonraki yer"><svg class="ok" aria-hidden="true"><use href="#ok"/></svg></button>
+        </div>
+      </div>
+      <ul class="kucukler" aria-label="Turlardan birini büyüt">
+        <li><a class="kucuk" href="#tur-kapadokya" data-id="1604156788856-2ce5f2171cce" data-x="0.34"><span class="cizgi"><i></i></span><span class="kf"><img src="https://images.unsplash.com/photo-1604156788856-2ce5f2171cce?auto=format&amp;fit=crop&amp;w=460&amp;h=190&amp;q=70" alt="" width="460" height="190" draggable="false"></span><span class="ka">Kapadokya</span></a></li>
+        <li><a class="kucuk" href="#tur-istanbul" data-id="1541432901042-2d8bd64b4a9b" data-x="0.36"><span class="cizgi"><i></i></span><span class="kf"><img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&amp;fit=crop&amp;w=460&amp;h=190&amp;q=70" alt="" width="460" height="190" draggable="false"></span><span class="ka">İstanbul Tarihi Yarımada</span></a></li>
+        <li><a class="kucuk" href="#tur-atina" data-id="1603565816030-6b389eeb23cb" data-x="0.62"><span class="cizgi"><i></i></span><span class="kf"><img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&amp;fit=crop&amp;w=460&amp;h=190&amp;q=70" alt="" width="460" height="190" draggable="false"></span><span class="ka">Atina</span></a></li>
+        <li><a class="kucuk" href="#tur-roma" data-id="1552832230-c0197dd311b5" data-x="0.3"><span class="cizgi"><i></i></span><span class="kf"><img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&amp;fit=crop&amp;w=460&amp;h=190&amp;q=70" alt="" width="460" height="190" draggable="false"></span><span class="ka">Roma</span></a></li>
+        <li><a class="kucuk" href="#tur-hanoi" data-id="1528127269322-539801943592" data-x="0.5"><span class="cizgi"><i></i></span><span class="kf"><img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=460&amp;h=190&amp;q=70" alt="" width="460" height="190" draggable="false"></span><span class="ka">Hanoi ve Ha Long Körfezi</span></a></li>
+        <li><a class="kucuk" href="#tur-bangkok" data-id="1563492065599-3520f775eeed" data-x="0.36"><span class="cizgi"><i></i></span><span class="kf"><img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&amp;fit=crop&amp;w=460&amp;h=190&amp;q=70" alt="" width="460" height="190" draggable="false"></span><span class="ka">Bangkok</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <form class="arama" action="#turlar" aria-label="Tur ara">
+    <div><label for="nereye">Nereye</label><select id="nereye"><option value="">Tüm turlar</option><option value="Kapadokya">Kapadokya</option><option value="İstanbul Tarihi Yarımada">İstanbul Tarihi Yarımada</option><option value="Atina">Atina</option><option value="Roma">Roma</option><option value="Hanoi ve Ha Long Körfezi">Hanoi ve Ha Long Körfezi</option><option value="Bangkok">Bangkok</option></select></div>
+    <div><label for="zaman">Ne zaman</label><select id="zaman"><option value="">Fark etmez</option><option value="nisan">Nisan 2027</option><option value="mayis">Mayıs 2027</option><option value="haziran">Haziran 2027</option><option value="ekim">Ekim 2027</option><option value="kasim">Kasım 2027</option></select></div>
+    <div><label for="kisi">Kaç kişi</label><select id="kisi"><option>2 kişi</option><option>1 kişi</option><option>3 kişi</option><option>4 kişi</option><option>5 ve üzeri</option></select></div>
+    <button class="dugme">Tur ara</button>
+  </form>
+</section>
+
+<section class="bolum" id="turlar" data-ton="gece">
+  <div class="kap"><div class="tur-bas"><h2>Yaklaşan turlar</h2>
+    <div class="suzgec" role="group" aria-label="Turları süz"><button type="button" data-suz="" aria-pressed="true">Tümü</button><button type="button" data-suz="yurtici" aria-pressed="false">Yurtiçi</button><button type="button" data-suz="yurtdisi" aria-pressed="false">Yurtdışı</button></div></div>
+  <p class="not"><strong>Örnek içerik.</strong> Buradaki turlar, tarihler ve fiyatlar tasarımı göstermek için yazıldı, satışta değildir.</p></div>
+  <ul class="turlar" data-sayi="6">
+    <li class="tur" id="tur-kapadokya" data-bolge="yurtici" data-ay="nisan" data-ad="Kapadokya"><div class="maske" style="--g:0.00s"><div><div class="b"><img data-kay src="https://images.unsplash.com/photo-1604156788856-2ce5f2171cce?auto=format&amp;fit=crop&amp;w=1200&amp;h=900&amp;q=78" alt="Kapadokya’da peribacalarının üzerinde sıcak hava balonları" width="1200" height="900" loading="lazy"></div></div></div>
+      <div class="yazi"><div><h3><a href="#talep">Kapadokya</a></h3><ul><li>23–25 Nisan 2027</li><li>2 gece, İstanbul kalkışlı</li></ul></div><p class="fiyat">14.900 TL<small>kişi başı, örnek fiyat</small></p></div></li>
+    <li class="tur" id="tur-istanbul" data-bolge="yurtici" data-ay="mayis" data-ad="İstanbul Tarihi Yarımada"><div class="maske" style="--g:0.12s"><div><div class="b"><img data-kay src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&amp;fit=crop&amp;w=1200&amp;h=900&amp;q=78" alt="İstanbul’da Sultanahmet Camii" width="1200" height="900" loading="lazy"></div></div></div>
+      <div class="yazi"><div><h3><a href="#talep">İstanbul Tarihi Yarımada</a></h3><ul><li>15–16 Mayıs 2027</li><li>1 gece, Ankara kalkışlı</li></ul></div><p class="fiyat">7.900 TL<small>kişi başı, örnek fiyat</small></p></div></li>
+    <li class="tur" id="tur-atina" data-bolge="yurtdisi" data-ay="mayis" data-ad="Atina"><div class="maske" style="--g:0.24s"><div><div class="b"><img data-kay src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&amp;fit=crop&amp;w=1200&amp;h=900&amp;q=78" alt="Gün batımında Atina Akropolisi" width="1200" height="900" loading="lazy"></div></div></div>
+      <div class="yazi"><div><h3><a href="#talep">Atina</a></h3><ul><li>20–23 Mayıs 2027</li><li>3 gece, İstanbul kalkışlı</li></ul></div><p class="fiyat">24.900 TL<small>kişi başı, örnek fiyat</small></p></div></li>
+    <li class="tur" id="tur-roma" data-bolge="yurtdisi" data-ay="haziran" data-ad="Roma"><div class="maske" style="--g:0.00s"><div><div class="b"><img data-kay src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&amp;fit=crop&amp;w=1200&amp;h=900&amp;q=78" alt="Akşam ışıklarıyla Roma’da Kolezyum" width="1200" height="900" loading="lazy"></div></div></div>
+      <div class="yazi"><div><h3><a href="#talep">Roma</a></h3><ul><li>10–13 Haziran 2027</li><li>3 gece, İstanbul kalkışlı</li></ul></div><p class="fiyat">29.900 TL<small>kişi başı, örnek fiyat</small></p></div></li>
+    <li class="tur" id="tur-hanoi" data-bolge="yurtdisi" data-ay="ekim" data-ad="Hanoi ve Ha Long Körfezi"><div class="maske" style="--g:0.12s"><div><div class="b"><img data-kay src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=1200&amp;h=900&amp;q=78" alt="Ha Long Körfezi’nde kireçtaşı adalar ve tekneler" width="1200" height="900" loading="lazy"></div></div></div>
+      <div class="yazi"><div><h3><a href="#talep">Hanoi ve Ha Long Körfezi</a></h3><ul><li>2–11 Ekim 2027</li><li>9 gece, İstanbul kalkışlı</li></ul></div><p class="fiyat">89.900 TL<small>kişi başı, örnek fiyat</small></p></div></li>
+    <li class="tur" id="tur-bangkok" data-bolge="yurtdisi" data-ay="kasim" data-ad="Bangkok"><div class="maske" style="--g:0.24s"><div><div class="b"><img data-kay src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&amp;fit=crop&amp;w=1200&amp;h=900&amp;q=78" alt="Bangkok’ta Loha Prasat ve çevresindeki tapınak çatıları" width="1200" height="900" loading="lazy"></div></div></div>
+      <div class="yazi"><div><h3><a href="#talep">Bangkok</a></h3><ul><li>6–13 Kasım 2027</li><li>7 gece, İstanbul kalkışlı</li></ul></div><p class="fiyat">64.900 TL<small>kişi başı, örnek fiyat</small></p></div></li>
+  </ul>
+  <div class="kap"><p class="durum" role="status"></p>
+  <a class="bag" id="tum-turlar" href="#turlar">Tüm turlar <svg class="ok" aria-hidden="true"><use href="#ok"/></svg></a></div>
+</section>
+
+<section id="hizmetler" data-ton="gunduz">
+  <div class="pencere"><div class="yer">
+    <div class="kap"><h2>Yolculuğun geri kalanı da bizde</h2></div>
+    <div class="cam"><img src="https://images.unsplash.com/photo-1647363377737-8d0ad7c2f494?auto=format&amp;fit=crop&amp;w=2200&amp;h=1400&amp;q=78" alt="Uçak penceresinden kanat ve bulutlar" width="2200" height="1400"><div class="golge"></div>
+      <div class="metin"><h3>Uçak bileti</h3><p>İç ve dış hat biletlerinizi tarihinize ve bütçenize göre buluruz.</p><a class="dugme" href="#iletisim">Bilet sorun <svg class="ok" aria-hidden="true"><use href="#ok"/></svg></a></div></div>
+  </div></div>
+  <div class="hizmet-son">
+    <div class="hizler kap">
+      <a class="hiz" href="#iletisim"><div class="hf"><img src="https://images.unsplash.com/photo-1724479839764-65981526641d?auto=format&amp;rect=.34,.12,.66,.74&amp;fit=crop&amp;w=1000&amp;h=667&amp;q=78" alt="Gün batımında park etmiş siyah minibüs" width="1000" height="667" loading="lazy"></div><h3>Transfer</h3><p>Havalimanı ve şehir içi ulaşımda şoförlü VIP araç</p></a>
+      <a class="hiz" href="#iletisim"><div class="hf"><img src="https://images.unsplash.com/photo-1610809589386-9ea41901eb54?auto=format&amp;fit=crop&amp;w=1000&amp;h=667&amp;q=78&amp;sat=-15" alt="Yeşil tepeler arasında kıvrılan yolda bir otomobil" width="1000" height="667" loading="lazy"></div><h3>Araç kiralama</h3><p>Şoförlü veya şoförsüz</p></a>
+      <a class="hiz" href="#iletisim"><div class="hf"><img src="https://images.unsplash.com/photo-1684838200815-36eef38f353c?auto=format&amp;fit=crop&amp;w=1000&amp;h=667&amp;q=78" alt="Pistte bekleyen beyaz özel jet" width="1000" height="667" loading="lazy"></div><h3>Özel jet</h3><p>Kendi saatinize göre kalkış</p></a>
+    </div>
+    <a class="vize kap" href="#vize"><h3>Vize</h3><span class="bag">Bilgi alın <svg class="ok" aria-hidden="true"><use href="#ok"/></svg></span></a>
+  </div>
+</section>
+
+<script src="../vize-verisi.js"></script>
+<section class="bolum" id="vize" data-ton="gece"><div class="kap">
+  <h2>Vize evrakları</h2>
+  <div class="v-secim" hidden>
+    <p class="v-giris">Ülkeyi seçin, evrak listesini ve kiminle görüşeceğinizi görün.</p>
+    <fieldset class="v-ulkeler"><legend class="sr">Ülke</legend></fieldset>
+  </div>
+  <div class="v-alan">
+    <div class="v-liste" hidden><div class="v-ic"><h3></h3><fieldset class="v-gruplar"></fieldset><p class="v-bos" hidden></p><dl class="v-evrak"></dl></div><p class="v-not"></p></div>
+    <div class="v-kisi"><h3>Vize danışmanımız</h3>
+      <a class="v-tel" href="tel:+902122569015">0212 256 90 15</a>
+      <a class="dugme" data-wa href="https://wa.me/905547190977">WhatsApp’tan yazın <svg class="ok" aria-hidden="true"><use href="#ok"/></svg></a>
+      <a class="bag" data-eposta href="mailto:bilet@obiturizm.com.tr">bilet@obiturizm.com.tr</a>
+      <address>Kocatepe Mah. Cumhuriyet Cad. Gezi Apt. No: 9/1 D: 4, 34437 Taksim, Beyoğlu / İstanbul</address></div>
+  </div>
+  <p class="sr" role="status" id="v-duyuru"></p>
+</div></section>
+
+<section class="ozel" id="talep">
+  <div class="deniz"><img data-tekne src="https://images.unsplash.com/photo-1508971344143-29b17efc1689?auto=format&amp;fit=crop&amp;w=2200&amp;h=1500&amp;q=78&amp;sat=-22" alt="Turkuaz suda ilerleyen teknenin yukarıdan görünümü" width="2200" height="1500" loading="lazy"></div>
+  <div class="kap ic"><div class="soz"><h2>Size özel tur planlayalım</h2>
+  <p>Nereye, ne zaman ve kaç kişi gitmek istediğinizi yazın. Sizi arayalım, programı birlikte çıkaralım.</p></div>
+  <form action="#talep" class="alanlar">
+    <label>Ad soyad<input name="ad" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel" placeholder="05__ ___ __ __" required></label>
+    <label>Notunuz<textarea name="not" placeholder="Örneğin: haziranda 4 kişi, deniz kenarı"></textarea></label>
+    <label class="onay"><input type="checkbox" name="kvkk" required><span>KVKK aydınlatma metnini okudum.</span></label>
+    <button class="dugme">Beni arayın</button>
+    <p class="form-durum" role="status"></p>
+  </form></div>
+</section>
+
+<section class="askabat bolum" id="askabat" data-ton="gece"><div class="kap">
+  <h2>Aşkabat uçuşları</h2>
+  <div class="ask"><div class="ask-metin">
+    <p class="hat">Türkmenistan Hava Yolları<br>İstanbul (IST), Aşkabat (ASB)</p>
+    <p>Türkmenistan Hava Yolları biletinizi ofisimizden veya WhatsApp’tan alabilirsiniz. Tarihinizi yazın, uygun uçuşu ve fiyatı gönderelim.</p>
+    <a class="dugme" href="https://wa.me/905547190977">WhatsApp’tan yazın <svg class="ok" aria-hidden="true"><use href="#ok"/></svg></a><br><a class="bag" href="#">Sefer bilgileri</a></div>
+    <div class="maske yandan"><div><img data-kay src="https://images.unsplash.com/photo-1764505878962-4090d605f258?auto=format&amp;fit=crop&amp;w=1800&amp;h=1300&amp;q=78&amp;sat=-15" alt="Gün batımında Aşkabat’ta ışıklandırılmış Yıldız Oteli ve arkasında dağlar" width="1800" height="1300" loading="lazy"></div></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="hakkimizda" data-ton="gunduz"><div class="kap hak">
+  <div><h2>1989’dan beri seyahat işindeyiz</h2>
+  <p>Obi Turizm, Taksim’de çalışan A Grubu bir seyahat acentasıdır. Tur ve bilet satışının yanında kurumsal organizasyonlar da düzenliyoruz.</p>
+  <dl class="kunye"><div><dt>Kuruluş</dt><dd>1989</dd></div><div><dt>Belge</dt><dd>TÜRSAB A Grubu 1288</dd></div><div><dt>Üyelik</dt><dd>IATA</dd></div><div><dt>Yetkili acentelikler</dt><dd>Romen, Azerbaycan, Özbekistan ve Türkmenistan hava yolları</dd></div></dl>
+  <a class="bag" href="#">Hakkımızda daha fazlası <svg class="ok" aria-hidden="true"><use href="#ok"/></svg></a></div>
+  <div class="fotolar"><div class="maske"><div><img data-kay src="https://images.unsplash.com/photo-1582631608254-f75fdf938e19?auto=format&amp;fit=crop&amp;w=1100&amp;h=1500&amp;q=78" alt="Beyoğlu’nda Galata Kulesi ve çevresindeki evler" width="1100" height="1500" loading="lazy"></div></div><div class="maske" style="--g:.15s"><div><img data-kay src="https://images.unsplash.com/photo-1717085610314-0978a8b3d7c8?auto=format&amp;fit=crop&amp;w=700&amp;h=1500&amp;q=78" alt="İstiklal Caddesi’nde kırmızı Taksim–Tünel tramvayı" width="700" height="1500" loading="lazy"></div></div></div>
+</div></section>
+
+<section class="bolum" id="iletisim" data-ton="gece"><div class="kap">
+  <h2>Arayın ya da ofise uğrayın</h2>
+  <a class="tel" href="tel:+902122569015">0212 256 90 15</a>
+  <div class="ilet"><div><address>Kocatepe Mah. Cumhuriyet Cad. Gezi Apt. No:&nbsp;9/1 D:&nbsp;4<br>34437 Taksim, Beyoğlu / İstanbul</address>
+  <a class="dugme acik" href="https://www.google.com/maps/search/?api=1&amp;query=Cumhuriyet+Cad.+Gezi+Apt.+9+Taksim">Haritada göster <svg class="ok" aria-hidden="true"><use href="#ok"/></svg></a></div>
+  <dl class="kunye"><div><dt>Cep</dt><dd><a href="tel:+905547190977">0554 719 09 77</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/905547190977">0554 719 09 77</a></dd></div><div><dt>E-posta</dt><dd><a href="mailto:bilet@obiturizm.com.tr">bilet@obiturizm.com.tr</a></dd></div><div><dt>Faks</dt><dd>0212 256 89 64</dd></div></dl></div>
+</div></section>
+
+<section class="bulten"><div class="kap">
+  <div><h2>Yeni turları <span style="white-space:nowrap">e-postayla</span> alın</h2><p>Yeni tur ve tarih açıldığında yazarız.</p></div>
+  <form action="#"><label for="eposta">E-posta adresiniz</label><div class="satir-f"><input id="eposta" type="email" autocomplete="email" required><button class="dugme">Kaydol</button></div>
+  <label class="onay"><input type="checkbox" required><span>Tur duyuruları için e-posta almayı kabul ediyorum.</span></label><p class="form-durum" role="status"></p></form>
+</div></section>
+</main>
+
+<footer class="alt" id="alt"><div class="kap">
+  <div><a class="logo" href="#ana"><img src="https://www.obiturizm.com.tr/uploads/0000/9/2024/10/19/obi-turizm-logo.png" alt="Obi Turizm ana sayfa" width="956" height="261"></a><p>Obi Turizm Tic. Ltd. Şti.<br>TÜRSAB A Grubu 1288</p></div>
+  <div><h2>Turlar</h2><ul><li><a href="#turlar" data-suz="yurtici">Yurtiçi turlar</a></li><li><a href="#turlar" data-suz="yurtdisi">Yurtdışı turlar</a></li><li><a href="#talep">Özel tur talebi</a></li></ul></div>
+  <div><h2>Hizmetler</h2><ul><li><a href="#hizmetler">Uçak bileti</a></li><li><a href="#vize">Vize</a></li><li><a href="#askabat">Aşkabat uçuşları</a></li><li><a href="#hizmetler">Transfer</a></li><li><a href="#hizmetler">Araç kiralama</a></li><li><a href="#hizmetler">Özel jet</a></li></ul></div>
+  <div><h2>Kurumsal</h2><ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#iletisim">İletişim</a></li><li><a href="#">KVKK aydınlatma metni</a></li><li><a href="#">Gizlilik ve çerezler</a></li></ul></div>
+  <p class="son">© Obi Turizm Tic. Ltd. Şti. Bu sayfa örnek tasarımdır.</p>
+</div></footer>
+<div class="sabit sakli"><a class="dugme" href="tel:+902122569015">Ara</a><a class="dugme acik" href="https://wa.me/905547190977">WhatsApp</a></div>
+
+<script>
+const $=(s,k=document)=>k.querySelector(s),$$=(s,k=document)=>[...k.querySelectorAll(s)];
+const HAREKET=document.documentElement.classList.contains('hareket'),EGRI='cubic-bezier(.7,0,.15,1)';
+const dar=()=>innerWidth<900,sinir=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const cekmece=$('.cekmece'),menuAc=$('.menu-ac');
+
+/* Yazıyı harflere böl; ekran okuyucu bütün metni okur */
+function bol(el,satirlar){
+  el.innerHTML='';
+  const sr=document.createElement('span');sr.className='sr';sr.textContent=satirlar.join(' ');el.append(sr);
+  satirlar.forEach(s=>{const d=document.createElement('span');d.className='satir';d.setAttribute('aria-hidden','true');
+    [...s].forEach(h=>{const i=document.createElement('i');i.textContent=h===' '?'\u00a0':h;d.append(i)});el.append(d)});
+}
+
+/* ---------- Giriş sahneleri ---------- */
+const sahne=$('.sahne'),adlar=$('.adlar'),bilgiler=$('.bilgiler'),kareler=$('.kareler'),kucukler=$$('.kucuk'),turlar=$$('.tur');
+const BOLUNME={'İstanbul Tarihi Yarımada':['İstanbul|Tarihi Yarımada','İstanbul|Tarihi|Yarımada'],'Hanoi ve Ha Long Körfezi':['Hanoi ve|Ha Long Körfezi','Hanoi ve|Ha Long|Körfezi']};
+const dikey=innerWidth<innerHeight;
+const sahneler=[{kare:$('.kare'),ad:$('h1'),bilgi:$('.soz')}];
+turlar.forEach((t,i)=>{
+  const ad=t.dataset.ad,k=document.createElement('div'),img=new Image(),a=document.createElement('p'),b=document.createElement('div'),li=$$('.yazi li',t);
+  k.className='kare';img.alt=$('img',t).alt;img.draggable=false;
+  img.dataset.src=`https://images.unsplash.com/photo-${kucukler[i].dataset.id}?auto=format&fit=crop&crop=focalpoint&fp-x=${dikey?kucukler[i].dataset.x:.5}&fp-y=.5&${dikey?'w=900&h=1600':'w=2400&h=1400'}&q=78`;
+  k.style.background=`#093062 url("${$('img',kucukler[i]).src}") center/cover`;/* büyük fotoğraf gecikirse küçüğü görünür */
+  k.append(img);kareler.append(k);
+  a.className='ad';a.dataset.satir=(BOLUNME[ad]||[ad])[0];a.dataset.dar=(BOLUNME[ad]||[ad,ad])[1];adlar.append(a);
+  b.className='bilgi';b.innerHTML=`<span>${li[0].textContent}</span><span>${li[1].textContent}</span><span>${$('.fiyat',t).firstChild.textContent}<small>kişi başı, örnek fiyat</small></span><a class="bag" href="#${t.id}">Turu gör</a>`;
+  bilgiler.append(b);sahneler.push({kare:k,ad:a,bilgi:b});
+});
+function sigdir(){
+  const en=adlar.clientWidth,boy=sahne.clientHeight;
+  sahneler.forEach(({ad})=>{
+    const s=(dar()?ad.dataset.dar:ad.dataset.satir).split('|');
+    if(ad.dataset.simdi!==s.join('|')){bol(ad,s);ad.dataset.simdi=s.join('|')}
+    ad.style.fontSize='100px';
+    const g=Math.max(...$$('.satir',ad).map(d=>{const h=d.children;return h[h.length-1].getBoundingClientRect().right-h[0].getBoundingClientRect().left}));
+    ad.style.fontSize=Math.floor(Math.min(en/g*98,boy*(dar()?[.24,.17,.135]:[.42,.25])[s.length-1]))+'px';
+  });
+}
+let simdi=0,sira=0,durdu=!HAREKET,oynayan=[],saat=null,hazir=false,gorunur=true,odakta=false;
+function yukle(i){const g=$('img',sahneler[i].kare);if(g.dataset.src){g.src=g.dataset.src;delete g.dataset.src}return Promise.race([g.decode().catch(()=>{}),bekle(4000)])}
+const oynat=(el,kf,o)=>{const a=el.animate(kf,{easing:EGRI,fill:'both',...o});oynayan.push(a);return a};
+const saatAyar=()=>{if(saat)(durdu||!gorunur||odakta||document.hidden||cekmece.open)?saat.pause():saat.play()};
+function saatKur(){
+  if(saat){saat.onfinish=null;saat.cancel();saat=null}
+  if(!HAREKET)return;
+  saat=(simdi?$('.cizgi i',kucukler[simdi-1]):$('.duraklat')).animate(simdi?[{transform:'scaleX(0)'},{transform:'none'}]:[{},{}],{duration:simdi?6500:4500,fill:'forwards'});
+  saat.onfinish=()=>git((simdi+1)%7,1);saatAyar();
+}
+async function git(i,yon=1,kaynak){
+  if(i===simdi||!hazir)return;
+  const s=++sira;await yukle(i);if(s!==sira)return;
+  temizle();
+  const e=sahneler[simdi],y=sahneler[i];simdi=i;
+  kucukler.forEach((k,n)=>n===i-1?k.setAttribute('aria-current','true'):k.removeAttribute('aria-current'));
+  const ser=$('.kucukler');if(ser.scrollWidth>ser.clientWidth)ser.scrollTo({left:i?(i-1)*132-ser.clientWidth/2+82:0,behavior:HAREKET?'smooth':'auto'});
+  e.bilgi.classList.remove('var');y.bilgi.classList.add('var');
+  y.kare.classList.add('gelen');y.ad.classList.add('var');y.ad.classList.remove('h-gizli');
+  saatKur();
+  if(HAREKET){
+    /* Küçük görsele basınca kendi yerinden, yoksa kenardan perde gibi açılır */
+    let bas=yon>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
+    if(kaynak){const a=kaynak.getBoundingClientRect(),b=sahne.getBoundingClientRect();bas=`inset(${a.top-b.top}px ${b.right-a.right}px ${b.bottom-a.bottom}px ${a.left-b.left}px)`}
+    const o={duration:1150};
+    oynat(y.kare,[{clipPath:bas},{clipPath:'inset(0 0 0 0)'}],o);
+    oynat($('img',y.kare),[{transform:`translateX(${kaynak?0:yon*9}%) scale(1.22)`},{transform:'none'}],{duration:1500});
+    oynat($('img',e.kare),[{transform:'none'},{transform:`translateX(${kaynak?0:-yon*5}%) scale(1.14)`}],o);
+    $$('.satir i',e.ad).forEach((h,n)=>oynat(h,[{transform:'none'},{transform:'translateY(-135%)'}],{duration:620,delay:n*14}));
+    $$('.satir i',y.ad).forEach((h,n)=>oynat(h,[{transform:'translateY(135%)'},{transform:'none'}],{duration:900,delay:330+n*22}));
+    await Promise.all(oynayan.map(a=>a.finished)).catch(()=>{});
+    if(s!==sira)return;
+  }
+  temizle();
+}
+function temizle(){
+  oynayan.forEach(a=>a.cancel());oynayan=[];
+  sahneler.forEach((x,n)=>{x.kare.classList.remove('gelen');x.kare.classList.toggle('var',n===simdi);
+    if(n)x.ad.classList.toggle('var',n===simdi);else x.ad.classList.toggle('h-gizli',simdi!==0)});
+}
+function dur(d){durdu=d;sahne.classList.toggle('durdu',d);$('.duraklat').setAttribute('aria-label',d?'Otomatik geçişi başlat':'Otomatik geçişi duraklat');saatAyar()}
+const elle=(i,yon,k)=>{dur(true);git((i+7)%7,yon,k)};
+kucukler.forEach((k,i)=>k.onclick=e=>{e.preventDefault();elle(i+1,1,$('.kf',k))});
+$('.onc').onclick=()=>elle(simdi-1,-1);$('.snr').onclick=()=>elle(simdi+1,1);
+$('.duraklat').onclick=()=>dur(!durdu);
+document.addEventListener('keydown',e=>{
+  if(!gorunur||cekmece.open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,select,textarea'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();elle(simdi+1,1)}else if(e.key==='ArrowLeft'){e.preventDefault();elle(simdi-1,-1)}
+});
+sahne.addEventListener('focusin',e=>{odakta=e.target.matches(':focus-visible')&&!e.target.matches('.duraklat');saatAyar()});
+sahne.addEventListener('focusout',()=>{odakta=false;saatAyar()});
+document.addEventListener('visibilitychange',saatAyar);
+/* Sürükleme */
+let px=null,py=0;
+sahne.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button,.kucukler')){px=e.clientX;py=e.clientY}});
+addEventListener('pointermove',e=>{if(px!==null&&HAREKET&&!oynayan.length)kareler.style.transform=`translateX(${sinir((e.clientX-px)*.12,-24,24)}px) scale(1.06)`});
+const birak=e=>{if(px===null)return;const dx=e.clientX-px,dy=e.clientY-py;px=null;kareler.style.transform='';if(e.type==='pointerup'&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))elle(simdi+(dx<0?1:-1),dx<0?1:-1)};
+addEventListener('pointerup',birak);addEventListener('pointercancel',birak);
+kareler.style.transition='transform .5s '+EGRI;
+
+/* Açılış: perde yatay bir yarıktan açılır */
+if(HAREKET){kareler.style.clipPath='inset(50% 0 50% 0)';$('.on').style.visibility='hidden'}
+sigdir();
+Promise.race([Promise.all([yukle(0),document.fonts.load('900 100px "Sofia Sans Extra Condensed"','Nğış')]).catch(()=>{}),bekle(1600)]).then(()=>{
+  sigdir();kareler.style.clipPath='';$('.on').style.visibility='';hazir=true;
+  if(HAREKET){
+    const o={fill:'backwards',easing:EGRI};
+    kareler.animate([{clipPath:'inset(49.6% 0 49.6% 0)'},{clipPath:'inset(0)'}],{...o,duration:1250});
+    $('.kare img').animate([{transform:'scale(1.3)'},{transform:'none'}],{...o,duration:1500});
+    $$('h1 .satir i').forEach((h,n)=>h.animate([{transform:'translateY(135%)'},{transform:'none'}],{...o,duration:850,delay:380+n*24}));
+    $('.alt-satir').animate([{opacity:0},{opacity:1}],{...o,duration:600,delay:900});
+    kucukler.forEach((k,n)=>{$('.kf',k).animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0)'}],{...o,duration:700,delay:600+n*70});$('.ka',k).animate([{opacity:0},{opacity:1}],{...o,duration:400,delay:1000+n*50})});
+    saatKur();
+  }
+  document.fonts.ready.then(sigdir);
+  (async()=>{for(let i=1;i<7;i++)await yukle(i)})();
+});
+let ge=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ge||!dar()){ge=innerWidth;sigdir()}olc()});
+
+/* ---------- Kaydırma ---------- */
+const ust=$('.ust'),sabit=$('.sabit'),pencere=$('.pencere'),cam=$('.cam'),camImg=$('.cam img'),camGolge=$('.golge'),camMetin=$('.metin'),
+  kayan=$$('[data-kay]'),tekne=$('[data-tekne]'),tonlar=$$('[data-ton]'),ozel=$('.ozel');
+let hedef=0,p=0,cizim=0;
+function pencereCiz(){
+  const W=cam.clientWidth,H=cam.clientHeight,d=dar(),q=sinir(p/.72),g=d?W*.56:Math.min(W*.27,H*.52),b=d?H*.42:H*.68;
+  const e=q*q*(3-2*q),k=1-e,sol=d?(W-g)/2:W*.92-g,ustu=d?H*.42:(H-b)/2+30;
+  cam.style.clipPath=`inset(${ustu*k}px ${(W-sol-g)*k}px ${(H-ustu-b)*k}px ${sol*k}px round ${g*.46*k}px)`;
+  camImg.style.transform=`scale(${1.25-.25*e})`;
+  const m=sinir((p-.55)/.25),n=1-Math.pow(1-m,3);
+  camGolge.style.opacity=m;camMetin.style.opacity=m;camMetin.style.transform=`translateY(${(1-n)*90}px)`;
+  camMetin.style.visibility=m>0?'visible':'hidden';
+}
+function olc(){
+  const H=innerHeight;
+  ust.classList.toggle('kati',scrollY>Math.min(H*.5,360));
+  const g=sahne.getBoundingClientRect().bottom>H*.25;if(g!==gorunur){gorunur=g;saatAyar()}
+  sabit.classList.toggle('sakli',g);
+  if(!HAREKET)return;
+  let t='gece';tonlar.forEach(s=>{if(s.getBoundingClientRect().top<H*.55)t=s.dataset.ton});
+  document.body.classList.toggle('gunduz',t==='gunduz');
+  const r=pencere.getBoundingClientRect();hedef=sinir(-r.top/(r.height-H));
+  kayan.forEach(i=>{const r=i.closest('.maske').getBoundingClientRect();if(r.bottom>-50&&r.top<H+50)i.style.transform=`translateY(${sinir((r.top+r.height/2-H/2)/H,-1,1)*-7}%) scale(1.16)`});
+  const z=ozel.getBoundingClientRect();if(z.bottom>0&&z.top<H){const o=(z.top+z.height/2-H/2)/H;tekne.style.transform=`translate(${o*-4}%,${o*-3}%) scale(1.3) rotate(${o*7}deg)`}
+  if(!cizim)cizim=requestAnimationFrame(akis);
+}
+function akis(){p+=(hedef-p)*.16;if(Math.abs(hedef-p)<.0006)p=hedef;pencereCiz();cizim=p===hedef?0:requestAnimationFrame(akis)}
+addEventListener('scroll',olc,{passive:true});
+if(HAREKET){
+  const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting||x.boundingClientRect.top<0){x.target.classList.remove('gizli');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  $$('.maske').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('gizli');io.observe(e)}});
+  pencereCiz();
+}
+olc();
+
+/* ---------- Süzgeç: düğmeler, menü ve arama aynı işlevi kullanır ---------- */
+const liste=$('.turlar'),durum=$('.durum'),dugmeler=$$('.suzgec button'),form=$('.arama'),nereye=$('#nereye'),zaman=$('#zaman');
+function suz({bolge='',ad='',ay=''}){
+  const once=new Map(turlar.filter(t=>!t.hidden).map(t=>[t,t.getBoundingClientRect()]));let n=0;
+  turlar.forEach(t=>{const d=t.dataset,v=(!bolge||d.bolge===bolge)&&(!ad||d.ad===ad)&&(!ay||d.ay===ay);t.hidden=!v;if(v)n++;$('.maske',t).classList.remove('gizli')});
+  liste.dataset.sayi=n;
+  dugmeler.forEach(b=>b.setAttribute('aria-pressed',b.dataset.suz===bolge&&!ad&&!ay));
+  durum.textContent=n===turlar.length?'':n?n+' örnek tur gösteriliyor.':'Bu seçime uyan örnek tur yok. Başka bir ay deneyin ya da aşağıdan özel tur isteyin.';
+  if(HAREKET)turlar.filter(t=>!t.hidden).forEach(t=>{const a=once.get(t),b=t.getBoundingClientRect();
+    if(a)t.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:750,easing:EGRI});
+    else t.animate([{opacity:0},{opacity:1}],{duration:500,delay:250,fill:'backwards',easing:EGRI})});
+  olc();
+}
+const bolgeSec=b=>{nereye.value='';zaman.value='';suz({bolge:b})},turlaraGit=()=>$('#turlar').scrollIntoView();
+dugmeler.forEach(b=>b.onclick=()=>bolgeSec(b.dataset.suz));
+$$('a[data-suz]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cekmece.close();bolgeSec(a.dataset.suz);turlaraGit()}));
+$('#tum-turlar').onclick=e=>{e.preventDefault();bolgeSec('');turlaraGit()};
+form.onsubmit=e=>{e.preventDefault();suz({ad:nereye.value,ay:zaman.value});turlaraGit()};
+$$('.bilgi .bag').forEach(a=>a.addEventListener('click',()=>bolgeSec('')));
+/* Tur seçilince özel tur formunun notu hazır gelir (tur sayfası sonra yapılacak) */
+$$('.tur h3 a').forEach(a=>a.addEventListener('click',()=>{const t=a.closest('.tur');$('[name=not]').value=t.dataset.ad+', '+$('li',t).textContent+', '+$('#kisi').value}));
+const ilk=new URLSearchParams(location.search).get('bolge');if(ilk==='yurtici'||ilk==='yurtdisi')bolgeSec(ilk);
+$$('.alanlar,.bulten form').forEach(f=>f.onsubmit=e=>{e.preventDefault();$('.form-durum',f).textContent='Bu sayfa örnek tasarımdır, form gönderilmedi. Bize 0212 256 90 15 numarasından ulaşabilirsiniz.'});
+
+/* ---------- Vize: veri ../vize-verisi.js dosyasından gelir ---------- */
+(()=>{
+  const V=window.OBI_VIZE;if(!V?.ulkeler?.length)return;
+  const b=$('#vize'),ulkeler=$('.v-ulkeler',b),ic=$('.v-ic',b),gruplar=$('.v-gruplar',b),bos=$('.v-bos',b),evrak=$('.v-evrak',b),kisi=$('.v-kisi',b),tel=$('.v-tel',b);
+  const no=t=>t.replace(/\D/g,'').replace(/^0(?=\d{10}$)/,'90'),yap=(etiket,metin)=>{const e=document.createElement(etiket);if(metin)e.textContent=metin;return e};
+  const secenek=(ad,grup,secili,sec)=>{const l=yap('label'),i=yap('input');l.className='v-sec';i.type='radio';i.name=grup;i.checked=secili;i.onchange=sec;l.append(i,yap('span',ad));return l};
+  let gecis=[];
+  const gecir=el=>{gecis.forEach(a=>a.cancel());gecis=HAREKET?el.map(e=>e.animate([{opacity:0,clipPath:'inset(0 0 60% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:480,easing:EGRI})):[]};
+  function listele(u,g){
+    const l=g?.evraklar||[];
+    evrak.replaceChildren(...l.map(x=>{const d=yap('div');d.append(yap('dt',x.ad),yap('dd',x.aciklama));return d}));
+    evrak.hidden=!l.length;bos.hidden=!!l.length;
+    bos.textContent=l.length?'':u.ad+' evrak listesi hazırlanıyor. Güncel listeyi danışmanımızdan isteyin.';
+    return u.ad+(g?', '+g.ad:'')+(l.length?': '+l.length+' evrak listelendi.':' evrak listesi hazırlanıyor. Danışmanımızın iletişim bilgileri gösteriliyor.');
+  }
+  function sec(u,duyur){
+    const gl=u.gruplar||[],k={...V.kisi};
+    Object.entries(u.kisi||{}).forEach(([a,d])=>{if(d)k[a]=d});
+    $('h3',ic).textContent=u.ad;
+    gruplar.replaceChildren();gruplar.hidden=!gl.length;
+    if(gl.length===1)gruplar.append(yap('p',gl[0].ad));
+    else if(gl.length){const e=yap('legend','Başvuran');e.className='sr';gruplar.append(e,...gl.map((g,i)=>secenek(g.ad,'v-grup',!i,()=>{$('#v-duyuru').textContent=listele(u,g);gecir([evrak])})))}
+    const metin=listele(u,gl[0]);
+    $('h3',kisi).textContent=k.ad||'Vize danışmanımız';
+    tel.textContent=k.telefon;tel.href='tel:+'+no(k.telefon);
+    $('[data-wa]',kisi).href='https://wa.me/'+no(k.whatsapp)+'?text='+encodeURIComponent('Merhaba, '+u.ad+' vizesi için bilgi almak istiyorum.');
+    const e=$('[data-eposta]',kisi);e.textContent=k.eposta;e.href='mailto:'+k.eposta;
+    $('address',kisi).textContent=k.adres;
+    if(duyur){$('#v-duyuru').textContent=metin;gecir([ic,kisi]);olc()}
+  }
+  const ilkUlke=V.ulkeler.find(u=>u.kod==='yunanistan')||V.ulkeler[0];
+  ulkeler.classList.toggle('cok',V.ulkeler.length>12);
+  ulkeler.append(...V.ulkeler.map(u=>secenek(u.ad,'v-ulke',u===ilkUlke,()=>sec(u,true))));
+  $('.v-not',b).textContent=V.not||'';
+  $('.v-secim',b).hidden=$('.v-liste',b).hidden=false;
+  sec(ilkUlke);
+})();
+
+/* ---------- Menü ---------- */
+menuAc.setAttribute('role','button');menuAc.setAttribute('aria-haspopup','dialog');
+menuAc.onclick=e=>{e.preventDefault();cekmece.showModal();document.body.classList.add('kilit');saatAyar()};
+menuAc.onkeydown=e=>{if(e.key===' '){e.preventDefault();menuAc.click()}};
+cekmece.onclose=()=>{document.body.classList.remove('kilit');saatAyar()};
+cekmece.onclick=e=>{if(e.target===cekmece||e.target.closest('.kapat,a')){document.body.classList.remove('kilit');cekmece.close()}};
+const acilir=$('.menu details');
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#"]'))e.preventDefault();if(!acilir.contains(e.target)||e.target.closest('a'))acilir.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&acilir.open){acilir.open=false;$('summary',acilir).focus()}});
+</script>
+</body>
+</html>
