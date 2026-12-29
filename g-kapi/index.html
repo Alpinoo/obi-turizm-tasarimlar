@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Obi Turizm, Kapı</title>
+<meta name="description" content="Yurt dışı turları, ülkelere göre vize evrakları ve vize randevusu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+ol,ul{list-style:none}button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+a{color:inherit;text-decoration:none}svg{display:block}[hidden]{display:none!important}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--odak,currentColor);outline-offset:3px}
+.atla{position:absolute;left:-999px;z-index:99}.atla:focus{left:16px;top:16px;background:#fff;color:#111;padding:12px 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-b]{transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+[data-b].gizli{opacity:0;translate:0 28px}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;cursor:pointer;text-align:center}
+.sosyal{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;min-height:56px}
+details summary::-webkit-details-marker{display:none}
+details summary i{flex:none;width:16px;height:16px;position:relative}
+details summary i::before,details summary i::after{content:"";position:absolute;inset:7px 0;background:currentColor;transition:rotate .4s}
+details summary i::after{rotate:90deg}details[open] summary i::after{rotate:0deg}
+details{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;opacity:0;transition:height .45s cubic-bezier(.3,.7,.2,1),opacity .45s,content-visibility .45s allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+/* form iskeleti */
+.rf{display:grid;gap:28px}.rf legend{margin-bottom:12px}
+.rf-cip{display:flex;flex-wrap:wrap;gap:8px}
+.rf label{position:relative;cursor:pointer}.rf input[type=radio]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.rf-cip span{display:flex;align-items:center;min-height:44px;padding:0 16px;transition:background .25s,color .25s,border-color .25s}
+.rf input:focus-visible+span{outline:3px solid var(--odak,currentColor);outline-offset:2px}
+.rf-gunler{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.rf-gunler span{display:grid;justify-items:center;gap:2px;padding:10px 2px;transition:background .25s,color .25s,translate .25s}
+.rf-gunler small{font-size:13px}.rf-gunler b{font-size:22px;line-height:1.1}
+.rf-kisi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.alan{display:grid;gap:6px}.alan input,.alan select{width:100%;min-height:50px;padding:0 14px;font-size:16px;border-radius:0;appearance:none}
+.rf-son{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.rf-hata{min-height:0;font-weight:600}.rf-hata:empty{display:none}
+.rf-tamam{outline:0}.rt-dug{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.rf-tamam .isaret{width:92px}.rt-damga{margin-bottom:18px}
+/* tur penceresi iskeleti */
+.tur-dlg{border:0;padding:0;width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;opacity:0;translate:0 30px;transition:opacity .35s,translate .45s cubic-bezier(.2,.8,.2,1),display .45s allow-discrete,overlay .45s allow-discrete}
+.tur-dlg[open]{opacity:1;translate:0 0}@starting-style{.tur-dlg[open]{opacity:0;translate:0 30px}}
+.tur-dlg::backdrop{background:rgb(0 0 0/.55)}
+.td{padding:clamp(22px,5vw,40px);display:grid;gap:24px;position:relative}
+.td header{display:grid;gap:8px;padding-right:44px}.td h2{font-size:clamp(28px,5vw,40px);line-height:1.08}
+.td-x{position:absolute;top:16px;right:16px;width:44px;height:44px;display:grid;place-items:center;z-index:1}
+.td-rota{display:flex;flex-wrap:wrap;gap:6px 0}.td-rota li+li::before{content:"→";margin:0 10px;opacity:.6}
+.td dl{display:grid;gap:10px}.td dl div{display:grid;grid-template-columns:120px 1fr;gap:12px}.td dt{opacity:.75}
+.td-alt{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.td-kisi{display:flex;align-items:center;gap:12px}.td-kisi div{display:flex;align-items:center}
+.td-kisi button{width:44px;height:44px;text-align:center;font-size:22px}.td-kisi output{min-width:32px;text-align:center;font-weight:700}
+.td-top{margin-left:auto;display:flex;gap:10px;align-items:baseline}.td-top b{font-size:28px;font-variant-numeric:tabular-nums}
+.td-alt .btn,.td-alt .btn2{flex:1 1 200px}
+@media(max-width:640px){.rf-gunler{grid-template-columns:repeat(5,minmax(0,1fr))}.rf-kisi{grid-template-columns:1fr}.rf-son .btn{width:100%}.td dl div{grid-template-columns:1fr;gap:0}.td-top{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* mobil menü */
+.mb{display:none;width:44px;height:44px;flex:none;place-content:center;gap:7px}.mb i{width:24px;height:2.5px;background:currentColor}
+.menu{border:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--m1);color:var(--m2);padding:20px;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.3,.8,.2,1),display .55s allow-discrete,overlay .55s allow-discrete}
+.menu[open]{clip-path:inset(0);display:grid;grid-template-rows:auto 1fr auto}@starting-style{.menu[open]{clip-path:inset(0 0 100% 0)}}
+.menu>button{width:48px;height:48px;display:grid;place-items:center;justify-self:end}.menu nav{display:grid;align-content:center;gap:6px}.menu nav a{font-size:clamp(36px,11vw,56px);font-weight:700;line-height:1.2;min-height:48px;letter-spacing:-.02em}.menu .so{display:flex;flex-wrap:wrap;gap:4px 22px}.menu .so .sosyal{background:none;color:inherit;min-height:44px;padding:0;font-size:17px;flex-direction:row}
+@media(max-width:1000px){.ust nav{display:none!important}.mb{display:grid}}
+.marka,.ust .btn{white-space:nowrap}
+
+html{scroll-padding-top:71px}
+:root{--m1:#ffcc00;--m2:#161616;--sari:#ffcc00;--siyah:#161616;--gri:#e7e7e4;--orta:#55554f;--odak:#0a58c9}
+body{font:18px/1.5 Barlow,system-ui,sans-serif;color:var(--siyah);background:#fff}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1}h2{font-size:clamp(40px,6.400vw,88px)}
+.ic{width:min(1360px,100% - 40px);margin-inline:auto}.bol{padding-block:clamp(70px,9vw,130px)}
+.btn{background:var(--siyah);color:#fff;font-weight:600;border-radius:6px;transition:background .3s,color .3s}.btn:hover{background:#fff;color:var(--siyah);box-shadow:inset 0 0 0 2px var(--siyah)}
+.btn2{font-weight:600;border-radius:6px;box-shadow:inset 0 0 0 2px currentColor}.btn2:hover{background:var(--siyah);color:#fff}
+.isr{display:inline-grid;place-items:center;background:var(--siyah);color:var(--sari);border-radius:.14em;width:1em;height:1em;flex:none}.isr svg{width:72%;height:72%;stroke-width:2.800}
+.ust{background:var(--siyah);color:#fff;position:sticky;top:0;z-index:20;--odak:#ffcc00}.ust .ic{display:flex;align-items:center;gap:4px;min-height:72px}
+.marka{display:flex;gap:12px;align-items:center;margin-right:auto;font-weight:700;font-size:22px;min-height:44px}.marka .isaret{width:46px;color:var(--sari)}
+.ust nav a{display:inline-flex;gap:9px;align-items:center;min-height:44px;padding:0 13px;font-weight:600}.ust nav a:hover{color:var(--sari)}.ust .btn{background:var(--sari);color:var(--siyah);min-height:46px}.ust .btn:hover{background:#fff}
+/* açılış */
+.kapak{background:var(--sari);padding-block:clamp(36px,4.500vw,64px) 0;overflow:hidden}
+.k-bas{display:grid;grid-template-columns:minmax(0,1.600fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:clamp(28px,3.600vw,50px)}
+.kapak h1{font-size:clamp(56px,9.800vw,150px);letter-spacing:-.05em;line-height:.88}.k-bas p{font-size:20px;font-weight:500;margin-bottom:18px}.dug{display:flex;gap:10px;flex-wrap:wrap}
+.pano{background:#232322;color:#fff;border-radius:14px 14px 0 0;padding:clamp(12px,1.800vw,26px);padding-bottom:0;box-shadow:0 -2px 0 #000 inset,0 0 0 6px #111;--odak:#ffcc00}
+.sut,.st{display:grid;grid-template-columns:var(--s1) var(--s2) 1fr auto;gap:clamp(12px,2vw,30px);align-items:center}.pano{--s1:calc(var(--h)*13.200);--s2:calc(var(--h)*7.200);--h:clamp(18px,2.350vw,33px)}
+.sut{font-size:16px;color:#c7c7c1;padding:0 6px 12px;font-weight:500}.st{width:100%;padding:7px 6px;border-top:1px solid #3c3c3a;transition:background .3s}.st:hover,.st:focus-visible{background:#3a3a38}
+.fl{display:flex;gap:2px;font:600 calc(var(--h)*1.180)/1 "Barlow Condensed",sans-serif}.fl i{width:calc(var(--h) - 2px);height:calc(var(--h)*1.500);display:grid;place-items:center;font-style:normal;background:linear-gradient(#111 49%,#000 49% 51.500%,#181818 51.500%);border-radius:3px;position:relative;overflow:hidden}
+.fl i::before{content:attr(data-o);position:absolute;inset:0 0 50%;overflow:hidden;background:#191919;display:grid;justify-items:center;align-items:start;padding-top:calc(var(--h)*.16);line-height:1;transform-origin:50% 100%;transform:scaleY(0)}.fl i.a::before{animation:da .11s linear}.fl i.b::before{animation:db .11s linear}@keyframes da{from{transform:scaleY(1)}to{transform:scaleY(0)}}@keyframes db{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.st .dt{font-size:18px;color:#deded9;font-weight:500}.st .fy{color:var(--sari)}
+.ornek{font-size:15px;color:#c7c7c1;padding:14px 6px 20px;border-top:1px solid #3c3c3a}
+/* yürüyen bant */
+.bant{background:var(--siyah);color:var(--sari);overflow:hidden;white-space:nowrap}.bant div{display:inline-flex;animation:bant 40s linear infinite}.bant span{display:inline-flex;align-items:center;gap:22px;padding:15px 11px;font-weight:600;font-size:22px}@keyframes bant{to{transform:translateX(-50%)}}
+/* kapılar */
+.v-bas{display:grid;grid-template-columns:minmax(0,1.700fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:44px}.v-bas p{font-size:20px}
+.kapi{border-top:3px solid var(--siyah)}.kapi:last-child{border-bottom:3px solid var(--siyah)}
+.lv{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:clamp(14px,2.400vw,36px);align-items:center;padding:12px 0;position:relative;isolation:isolate;transition:padding .5s cubic-bezier(.2,.8,.2,1)}
+.lv::before{content:"";position:absolute;inset:0;background:var(--sari);transform-origin:0 50%;scale:0 1;transition:scale .55s cubic-bezier(.2,.8,.2,1);z-index:-1}.lv:hover::before,.lv[aria-expanded=true]::before{scale:1 1}.lv:hover,.lv[aria-expanded=true]{padding-inline:14px}
+.no{width:clamp(66px,7vw,96px);aspect-ratio:1;background:var(--sari);border-radius:8px;display:grid;place-items:center;font-size:clamp(34px,3.800vw,54px);font-weight:700;letter-spacing:-.04em;transition:background .4s,color .4s}.lv:hover .no,.lv[aria-expanded=true] .no{background:var(--siyah);color:var(--sari)}
+.lv strong{font-size:clamp(32px,5vw,68px);letter-spacing:-.035em;line-height:1}.lv .tr{font-weight:500}.lv .isr{font-size:clamp(40px,4.200vw,58px);transition:rotate .5s cubic-bezier(.2,.8,.2,1)}.lv[aria-expanded=true] .isr{rotate:180deg}
+.ac{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s cubic-bezier(.3,.8,.2,1);visibility:hidden;transition-property:grid-template-rows,visibility}.ac>div{overflow:hidden;position:relative}.kapi.on .ac{grid-template-rows:1fr;visibility:visible}
+.ac .cam{position:absolute;inset:0 50% 0 0;background:linear-gradient(100deg,#c5d3d4,#e6eeee 40%,#cfdcdd 60%,#b9c9cb);border-right:6px solid #8a9496;z-index:2;transition:translate 1s cubic-bezier(.6,0,.2,1) .25s;pointer-events:none}.ac .cam+.cam{inset:0 0 0 50%;border-right:0;border-left:6px solid #8a9496}.kapi.on .cam{translate:-101% 0}.kapi.on .cam+.cam{translate:101% 0}
+.oda{background:var(--gri);padding:clamp(20px,3.400vw,48px)}
+.o-ust{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;margin-bottom:30px}.o-ust>p{font-size:22px;font-weight:600;max-width:27em;line-height:1.3}
+.sek{display:flex;flex-wrap:wrap;gap:4px;background:#fff;border-radius:8px;padding:4px}.sek button{min-height:44px;padding:0 17px;border-radius:5px;font-weight:600;transition:background .3s}.sek [aria-pressed=true]{background:var(--siyah);color:var(--sari)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:30px 26px}.gr h4{font-size:23px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--siyah)}
+.ev{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #b9b9b3;cursor:pointer}.ev b{display:block;line-height:1.25;font-weight:600}.ev small{font-size:16px;line-height:1.32;color:var(--orta);display:block;margin-top:2px}
+.ev input{appearance:none;width:28px;height:28px;margin:0;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 2px var(--siyah);display:grid;place-items:center;transition:background .25s;cursor:pointer}.ev input::before{content:"";width:13px;height:7px;border:solid var(--siyah);border-width:0 0 3px 3px;rotate:-45deg;translate:0 -2px;opacity:0}.ev input:checked{background:var(--sari)}.ev input:checked::before{opacity:1}
+.tem{margin-top:36px;background:var(--siyah);color:#fff;border-radius:12px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;--odak:#ffcc00}.bi{width:74px;height:74px;border-radius:50%;background:var(--sari);color:var(--siyah);display:grid;place-items:center;font-size:52px;font-weight:700;line-height:1}.tem h4{font-size:28px;line-height:1.1}.tem p{color:#d2d2cc}.tem ul{display:flex;flex-wrap:wrap;gap:0 24px;flex:1 1 330px}.tem li a{display:flex;gap:10px;align-items:center;min-height:44px}.tem li a:hover{color:var(--sari)}.tem .btn{background:var(--sari);color:var(--siyah)}.tem .btn:hover{background:#fff}
+/* biniş kartı */
+.randevu{background:var(--sari);overflow:hidden}.randevu h2{margin-bottom:40px;display:flex;gap:.25em;align-items:center}
+.kart{display:grid;grid-template-columns:minmax(0,1fr) 340px;filter:drop-shadow(0 26px 40px rgb(90 65 0/.35))}
+.kart>div:first-child{background:#fff;border-radius:18px;padding:clamp(22px,3.600vw,50px)}
+.koc{background:#fff;border-radius:18px;padding:36px 32px;display:grid;align-content:space-between;gap:20px;position:relative;transform-origin:0 100%;transition:transform 1s cubic-bezier(.3,1.300,.5,1)}.koc::before{content:"";position:absolute;left:-1px;top:22px;bottom:22px;border-left:3px dashed #a5a59d}.koc.kop{transform:translate(26px,14px) rotate(5deg)}
+.koc .kd{font-size:92px;font-weight:700;letter-spacing:-.05em;line-height:.85}.koc dl{display:grid;gap:12px}.koc dt{font-size:16px;color:var(--orta)}.koc dd{font-size:23px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.brk{height:74px;width:100%}
+.rf legend,.alan label{font-weight:600}.rf-cip span,.rf-gunler span{background:var(--gri);border-radius:6px;font-weight:600}.rf label:hover span{background:#d8d8d2}.rf input:checked+span{background:var(--siyah);color:var(--sari)}.alan input,.alan select{border:2px solid var(--siyah);border-radius:6px;background:#fff}.rf-hata{color:#b3120a}.rf-tamam h3{font-size:46px;margin-bottom:12px}
+/* danışma */
+.sss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.700fr);gap:clamp(28px,6vw,90px)}.sss h2{display:grid;gap:26px;justify-items:start}.sss h2 .bi{width:1.500em;height:1.500em;font-size:.9em}.sss details{border-bottom:2px solid var(--siyah)}.sss summary{font-weight:600;font-size:21px;padding:12px 0}.sss details p{padding:0 50px 22px 0;color:var(--orta)}
+.hak{background:var(--gri)}.hak .ic{display:grid;grid-template-columns:minmax(0,1.700fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:end}.hak p{font-size:20px}
+footer{background:var(--siyah);color:#fff;padding-block:clamp(60px,8vw,110px) 40px;--odak:#ffcc00}.lvh{display:grid;gap:3px}.lvh>a,.lvh>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:#292927;padding:18px 24px;font-size:clamp(21px,2.500vw,32px);font-weight:600;line-height:1.25;overflow-wrap:anywhere;transition:background .3s,color .3s}.lvh>a:hover{background:var(--sari);color:var(--siyah)}.lvh .isr{background:var(--sari);color:var(--siyah);font-size:46px}.lvh>a:hover .isr{background:var(--siyah);color:var(--sari)}.sos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:3px}.sosyal{background:var(--sari);color:var(--siyah);min-height:110px;padding:18px 22px;font-weight:600;font-size:21px;align-items:end;justify-content:space-between;flex-direction:row-reverse;transition:background .3s}.sosyal svg{width:38px;height:38px;align-self:start}.sosyal:hover{background:#fff}.kunye{margin-top:34px;font-size:16px;color:#c7c7c1}
+.tur-dlg{border-radius:14px}.td{border-top:14px solid var(--sari)}.td-ulke{font-weight:600}.td-kisi button{background:var(--gri);border-radius:6px}.td-al{background:var(--sari);color:var(--siyah)}
+@media(max-width:1000px){.ust nav{display:none}.k-bas,.v-bas,.sss,.hak .ic{grid-template-columns:minmax(0,1fr)}.kart{grid-template-columns:minmax(0,1fr)}.koc::before{left:22px;right:22px;top:-1px;bottom:auto;border-left:0;border-top:3px dashed #a5a59d}.pano{--h:clamp(17px,3.300vw,30px)}.sut .g3,.st .dt{display:none}.sut,.st{grid-template-columns:var(--s1) 1fr auto}.st .d2{display:none}.sut .g2{display:none}.sut,.st{grid-template-columns:1fr auto}}
+@media(max-width:640px){.pano{--h:min(17px,4.300vw)}.lv{grid-template-columns:auto minmax(0,1fr) auto}.lv .tr{display:none}.sos{grid-template-columns:1fr 1fr}.sosyal{font-size:17px;padding:14px}.koc .kd{font-size:72px}.lvh>a,.lvh>div{gap:14px;padding:14px}.lvh>*>:nth-child(3){display:none}.lvh .isr{font-size:38px}.oda{margin-inline:-8px}}
+</style></head><body>
+<a class="atla" href="#vize">İçeriğe geç</a>
+<header class="ust"><div class="ic"><a class="marka" href="#"><span id="logo"></span>Obi Turizm</a><nav aria-label="Ana menü"><a href="#turlar">Turlar</a><a href="#vize">Vize evrakları</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></nav><a class="btn" href="#randevu">Randevu al</a></div></header>
+<main>
+<section class="kapak" id="turlar"><div class="ic"><div class="k-bas"><h1>Kapınız belli oldu.</h1><div><p>Panodan turunuzu seçin. Vize evraklarınız ve randevunuz bir sonraki tabelada.</p><div class="dug"><a class="btn" href="#vize">Vize evrakları</a><a class="btn2" href="#randevu">Randevu al</a></div></div></div>
+<div class="pano"><div class="sut" aria-hidden="true"><span>Varış</span><span class="g2">Kalkış</span><span class="g3">Tur</span><span>Kişi başı</span></div><div id="tl"></div><p class="ornek">Tur tarihleri ve fiyatlar örnektir.</p></div></div></section>
+<div class="bant" aria-hidden="true"><div id="bant"></div></div>
+<section class="bol ic" id="vize"><div class="v-bas"><h2>Ülke kapıları</h2><p>Kapıya dokunun. Gerekli belgeler ve o ülkenin danışmanı hemen altında açılır.</p></div><div id="kp"></div></section>
+<section class="randevu bol" id="randevu"><div class="ic"><h2>Vize randevusu</h2><div class="kart"><div id="form"></div><div class="koc" id="koc" aria-hidden="true"><div class="kd"></div><dl><div><dt>Ülke</dt><dd class="k1"></dd></div><div><dt>Gün</dt><dd class="k2"></dd></div><div><dt>Saat</dt><dd class="k3"></dd></div><div><dt>Yolcu</dt><dd class="k4"></dd></div></dl><svg class="brk" preserveAspectRatio="none" viewBox="0 0 100 10"></svg></div></div></div></section>
+<section class="bol ic sss" id="sss"><h2><span class="bi" aria-hidden="true">i</span>Danışma</h2><div id="sl"></div></section>
+<section class="hak bol"><div class="ic"><h2>1989’dan beri aynı kapıda, Taksim’de</h2><p>IATA üyesi, A Grubu 1288 belgeli seyahat acentesiyiz. Uçak bileti, otel, vize, transfer, araç kiralama ve kurumsal organizasyonları tek noktadan yapıyoruz.</p></div></section>
+</main>
+<footer id="iletisim"><div class="ic"><h2 style="margin-bottom:40px">Çıkış bu taraftan</h2><div class="lvh" id="il"></div><div class="sos" id="so"></div><p class="kunye">Obi Turizm Tic. Ltd. Şti. Danışman isimleri örnektir.</p></div></footer>
+<script>/* Ortak içerik ve davranış. Beş tasarım da bu dosyayı kullanır. */
+const OBI = (() => {
+  const firma = {
+    ad: 'Obi Turizm', tel: '+90 (212) 256 90 15', telHref: 'tel:+902122569015',
+    gsm: '+90 (554) 719 09 77', wa: '905547190977', mail: 'bilet@obiturizm.com.tr',
+    adres: 'Kocatepe Mah. Cumhuriyet Cad. Gezi Apt. No: 9/1 D: 4, 34437 Taksim, Beyoğlu, İstanbul',
+    harita: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Cumhuriyet Cad. Gezi Apt. No:9 Taksim Beyoğlu İstanbul'),
+    /* Sosyal medya adresleri gelince burayı değiştirin. */
+    sosyal: [
+      { id: 'instagram', ad: 'Instagram', url: 'https://www.instagram.com/' },
+      { id: 'facebook', ad: 'Facebook', url: 'https://www.facebook.com/' },
+      { id: 'linkedin', ad: 'LinkedIn', url: 'https://www.linkedin.com/' },
+      { id: 'whatsapp', ad: 'WhatsApp', url: 'https://wa.me/905547190977' }
+    ]
+  };
+
+  const S = 'Schengen';
+  const ulkeler = [
+    { id: 'nl', ad: 'Hollanda', kod: 'AMS', sehir: 'Amsterdam', lat: 52.3, lon: 4.8, tur: S, temsilci: { ad: 'Elif Aydın', dil: 'Türkçe, İngilizce, Felemenkçe' },
+      not: 'Ana ziyaret yeriniz Hollanda olmalı. En çok geceyi orada geçirin.',
+      ek: [['Türkçe evrakların İngilizce çevirisi', 'Banka ve iş belgeleri için geçerli.'], ['Gün gün seyahat planı', 'Şehir, tarih ve konaklama yazılı olmalı.']] },
+    { id: 'de', ad: 'Almanya', kod: 'BER', sehir: 'Berlin', lat: 52.5, lon: 13.4, tur: S, temsilci: { ad: 'Mert Kaya', dil: 'Türkçe, Almanca' },
+      not: 'Başvuru formu VIDEX üzerinden doldurulur ve barkodlu çıktı alınır.',
+      ek: [['VIDEX formunun barkodlu çıktısı', 'Barkod sayfası eksik olmamalı.'], ['Aile veya arkadaş ziyaretinde Verpflichtungserklärung', 'Davet eden kişi Almanya’da resmî makamdan alır.']] },
+    { id: 'fr', ad: 'Fransa', kod: 'CDG', sehir: 'Paris', lat: 48.8, lon: 2.3, tur: S, temsilci: { ad: 'Selin Demir', dil: 'Türkçe, Fransızca' },
+      not: 'Form France-Visas sitesinde doldurulur. Çıktıyı randevuya getirin.',
+      ek: [['France-Visas form çıktısı ve başvuru makbuzu', 'İki belgeyi de imzalayın.'], ['Ev sahibinde kalacaksanız attestation d’accueil', 'Belediye onaylı aslı gerekir.']] },
+    { id: 'it', ad: 'İtalya', kod: 'FCO', sehir: 'Roma', lat: 41.9, lon: 12.5, tur: S, temsilci: { ad: 'Can Yıldız', dil: 'Türkçe, İtalyanca' },
+      not: 'Otel ve şehirler arası ulaşım kayıtları seyahat planıyla aynı olmalı.',
+      ek: [['Şehirler arası tren veya uçak kayıtları', 'Birden çok şehir gezecekseniz.'], ['Davetle gidiyorsanız lettera d’invito', 'Davet edenin kimlik fotokopisiyle.']] },
+    { id: 'es', ad: 'İspanya', kod: 'BCN', sehir: 'Barselona', lat: 41.4, lon: 2.2, tur: S, temsilci: { ad: 'Deniz Arslan', dil: 'Türkçe, İspanyolca' },
+      not: 'Pasaportun işlenmiş tüm sayfalarının fotokopisini hazırlayın.',
+      ek: [['Pasaportun işlenmiş tüm sayfalarının fotokopisi', 'Eski vizeler ve giriş damgaları dahil.'], ['Ev sahibinde kalacaksanız carta de invitación', 'İspanya’da polis makamından alınır.']] },
+    { id: 'gr', ad: 'Yunanistan', kod: 'ATH', sehir: 'Atina', lat: 37.9, lon: 23.7, tur: S, temsilci: { ad: 'Zeynep Koç', dil: 'Türkçe, Yunanca, İngilizce' },
+      not: 'Arabayla gidecekseniz araç evraklarını da dosyaya ekleyin.',
+      ek: [['Arabayla gidişte ruhsat ve yeşil sigorta kartı', 'Yeşil kart Yunanistan’ı kapsamalı.'], ['Feribotla gidişte gidiş dönüş bilet kaydı', 'Ada seyahatleri için.']] },
+    { id: 'gb', ad: 'İngiltere', kod: 'LHR', sehir: 'Londra', lat: 51.5, lon: -0.1, tur: 'Birleşik Krallık', temsilci: { ad: 'Emre Şahin', dil: 'Türkçe, İngilizce' },
+      not: 'Schengen vizesi İngiltere’de geçmez. Ayrı başvuru gerekir.', ek: [] },
+    { id: 'us', ad: 'Amerika', kod: 'JFK', sehir: 'New York', lat: 40.7, lon: -74, tur: 'B1/B2', temsilci: { ad: 'Ayşe Çelik', dil: 'Türkçe, İngilizce' },
+      not: 'Vize için konsoloslukta yüz yüze görüşme yapılır.', ek: [] }
+  ];
+
+  const profiller = [['calisan', 'Çalışan'], ['isveren', 'İş sahibi'], ['ogrenci', 'Öğrenci'], ['emekli', 'Emekli']];
+  const meslek = {
+    calisan: [['İşveren yazısı', 'Görev, maaş, izin tarihleri; kaşe ve imzalı.'], ['Son 3 aylık maaş bordrosu', 'Kaşe ve imzalı.'], ['SGK işe giriş bildirgesi ve hizmet dökümü', 'e-Devlet barkodlu.']],
+    isveren: [['Faaliyet belgesi', 'Son 3 ay içinde alınmış.'], ['Vergi levhası ve ticaret sicil gazetesi', 'Güncel fotokopi.'], ['İmza sirküleri', 'Fotokopi yeterli.']],
+    ogrenci: [['Öğrenci belgesi', 'e-Devlet barkodlu veya okul onaylı.'], ['Sponsor dilekçesi', 'Masrafı karşılayan kişinin imzasıyla.'], ['Sponsorun iş ve gelir belgeleri', 'Anne, baba veya diğer sponsor.']],
+    emekli: [['Emeklilik belgesi', 'SGK’dan veya e-Devlet’ten.'], ['Emekli maaşı hesap dökümü', 'Son 3 ay.'], ['Varsa ek gelir belgesi', 'Kira sözleşmesi gibi.']]
+  };
+  const mal = [['Son 3 aylık banka hesap dökümü', 'Kaşe ve imzalı, güncel bakiyeli.'], ['Varsa tapu ve araç ruhsatı', 'Fotokopi yeterli.']];
+
+  function evraklar(id, profil = 'calisan') {
+    const u = ulke(id);
+    if (id === 'us') return [
+      { g: 'Kimlik ve form', m: [['Pasaport', 'Seyahat süresi artı en az 6 ay geçerli.'], ['DS-160 onay sayfası', 'Barkodu okunaklı olmalı.'], ['5 × 5 cm fotoğraf', 'Beyaz fon, son 6 ay, gözlüksüz.'], ['Eski pasaportlar', 'Varsa eski ABD vizesiyle.']] },
+      { g: 'Randevu', m: [['Vize harcı makbuzu', 'Randevu almadan önce ödenir.'], ['Görüşme randevu çıktısı', 'Konsolosluk veya büyükelçilik.']] },
+      { g: 'İş ve gelir', m: [...meslek[profil], ...mal] },
+      { g: 'Seyahat', m: [['Taslak seyahat planı', 'Bilet almanız gerekmez.'], ['Varsa davet mektubu', 'Davet edenin iletişim bilgileriyle.']] }];
+    if (id === 'gb') return [
+      { g: 'Kimlik ve form', m: [['Pasaport', 'Tüm seyahat boyunca geçerli, boş sayfalı.'], ['Online başvuru formu çıktısı', 'İngilizce doldurulur.'], ['Eski pasaportlar', 'Son 10 yılın seyahatleri sorulur.'], ['Nüfus kayıt örneği', 'e-Devlet barkodlu, tam vukuatlı.']] },
+      { g: 'İş ve gelir', m: [...meslek[profil], ['Son 6 aylık banka hesap dökümü', 'Gelir hareketleri görünmeli.'], mal[1]] },
+      { g: 'Seyahat', m: [['Seyahat planı', 'Tarih ve şehirlerle.'], ['Konaklama bilgisi', 'Otel kaydı veya davet mektubu.']] },
+      { g: 'Bu ülkeye özel', m: [['Tüm evrakların İngilizce çevirisi', 'Çevirmenin adı, imzası ve tarihi olmalı.']] }];
+    return [
+      { g: 'Kimlik ve form', m: [['Pasaport', 'Dönüşten sonra en az 3 ay geçerli, son 10 yılda verilmiş, 2 boş sayfalı.'], ['İmzalı başvuru formu', 'Danışmanınız birlikte doldurur.'], ['2 biyometrik fotoğraf', '35 × 45 mm, beyaz fon, son 6 ay.'], ['Nüfus kayıt örneği', 'e-Devlet barkodlu, tam vukuatlı.']] },
+      { g: 'İş ve gelir', m: [...meslek[profil], ...mal] },
+      { g: 'Seyahat', m: [['Gidiş dönüş uçuş rezervasyonu', 'Biletleme vize sonrası yapılabilir.'], ['Otel rezervasyonu', 'Tüm geceleri kapsamalı.'], ['Seyahat sağlık sigortası', 'En az 30.000 € teminatlı, Schengen geçerli.']] },
+      { g: 'Bu ülkeye özel', m: u.ek }];
+  }
+  const ulke = id => ulkeler.find(u => u.id === id);
+
+  const turlar = [
+    { id: 'lale', u: 'nl', ad: 'Amsterdam ve Lale Bahçeleri', rota: ['Amsterdam', 'Lisse', 'Zaanse Schans', 'Rotterdam'], cikis: '2027-04-16', gece: 4, fiyat: 890, etiket: 'Bahar', ozet: 'Keukenhof açıkken kanallar, yel değirmenleri ve lale tarlaları.' },
+    { id: 'bavyera', u: 'de', ad: 'Bavyera Şatoları', rota: ['Münih', 'Füssen', 'Nürnberg'], cikis: '2027-06-10', gece: 4, fiyat: 840, etiket: 'Kültür', ozet: 'Neuschwanstein, göl kasabaları ve Münih’in eski şehri.' },
+    { id: 'paris', u: 'fr', ad: 'Paris ve Loire Şatoları', rota: ['Paris', 'Versailles', 'Chambord', 'Amboise'], cikis: '2027-05-13', gece: 5, fiyat: 1090, etiket: 'Kültür', ozet: 'Üç gün Paris, iki gün nehir boyunca şatolar.' },
+    { id: 'italya', u: 'it', ad: 'Roma, Floransa, Venedik', rota: ['Roma', 'Floransa', 'Bologna', 'Venedik'], cikis: '2027-04-29', gece: 6, fiyat: 1190, etiket: 'Klasik', ozet: 'Üç şehir, hızlı tren ve yerel rehber eşliğinde.' },
+    { id: 'endulus', u: 'es', ad: 'Barselona ve Endülüs', rota: ['Barselona', 'Granada', 'Kurtuba', 'Sevilla'], cikis: '2027-09-16', gece: 7, fiyat: 1290, etiket: 'Kültür', ozet: 'Gaudi ile başlar, Elhamra ve Sevilla ile biter.' },
+    { id: 'yunan', u: 'gr', ad: 'Klasik Yunanistan', rota: ['Kavala', 'Selanik', 'Meteora', 'İskeçe'], cikis: '2027-05-21', gece: 3, fiyat: 390, etiket: 'Otobüslü', ozet: 'İstanbul’dan otobüsle, 3 gece otel konaklamalı.' },
+    { id: 'londra', u: 'gb', ad: 'Londra ve Cotswolds', rota: ['Londra', 'Oxford', 'Bibury', 'Bath'], cikis: '2027-07-08', gece: 5, fiyat: 1340, etiket: 'Yaz', ozet: 'Şehir merkezinde otel, iki gün taş evli köyler.' },
+    { id: 'newyork', u: 'us', ad: 'New York ve Boston', rota: ['New York', 'New Haven', 'Boston'], cikis: '2027-10-14', gece: 7, fiyat: 2150, etiket: 'Sonbahar', ozet: 'Manhattan ve sonbahar renkleriyle New England.' }
+  ];
+  const dahil = ['Gidiş dönüş ulaşım', 'Oda kahvaltı konaklama', 'Türkçe rehber', 'Transferler'];
+
+  const sss = [
+    ['Vize başvurusunu ne zaman yapmalıyım?', 'Schengen için en erken 6 ay, en geç 15 gün önce başvurulur. Yaz aylarında randevu geç bulunur; 2 ila 3 ay önce başlayın.'],
+    ['Vize ne kadar sürede sonuçlanır?', 'Schengen başvuruları normalde 15 günde sonuçlanır. Ek inceleme olursa süre 45 güne çıkabilir. İngiltere ve ABD süreleri farklıdır.'],
+    ['Birden çok Schengen ülkesine gideceğim. Hangisine başvurmalıyım?', 'En çok gece kalacağınız ülkeye başvurun. Süreler eşitse ilk giriş yapacağınız ülke geçerlidir.'],
+    ['Parmak izi her seferinde alınır mı?', 'Schengen’de parmak izi 59 ay saklanır. Bu süre içinde yeniden istenmeyebilir.'],
+    ['Yeşil pasaportla vize gerekir mi?', 'Yeşil pasaportla Schengen bölgesine 180 gün içinde 90 güne kadar vizesiz girilir. İngiltere ve ABD için vize gerekir.'],
+    ['Vize reddedilirse ücret iade edilir mi?', 'Konsolosluk harcı iade edilmez. Ret gerekçesini danışmanınızla inceleyip yeni dosyayı birlikte hazırlarsınız.'],
+    ['Tur alırken vize işlemini de yapıyor musunuz?', 'Evet. Tur kaydınızla birlikte vize dosyanızı da ülke danışmanınız hazırlar.']
+  ];
+
+  const ikon = {
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+    facebook: '<path d="M14.5 21v-7.5h2.7l.5-3.3h-3.2V8.1c0-1 .4-1.8 1.9-1.8h1.5V3.4A17 17 0 0 0 15.600 3.200c-2.600 0-4.300 1.500-4.300 4.400v2.600H8.500v3.300h2.800V21"/>',
+    linkedin: '<path d="M4.500 9.500V20M4.500 5v.1M9.500 20V9.500M9.500 14c0-2.600 1.600-4.700 4.500-4.700S19 11 19 14v6"/>',
+    whatsapp: '<path d="M3.500 20.500l1.300-4.400a8.300 8.300 0 1 1 3.200 3.100z"/><path d="M8.800 8.300c-.4 3 3.600 7 6.800 6.900l.9-1.700-2.200-1.200-1 1c-1.200-.5-2.200-1.500-2.700-2.700l1-1-1.100-2.200z"/>',
+    tel: '<path d="M6 3.500h3l1.500 4-2 1.500a12 12 0 0 0 6.500 6.500l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4 5.700 2 2 0 0 1 6 3.500z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/>',
+    ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    sag: '<path d="M4 12h16M14 6l6 6-6 6"/>', sol: '<path d="M20 12H4M10 6l-6 6 6 6"/>',
+    ucak: '<path d="M10.500 13.500L3 11l1.500-1.500 7 .5L16 5.500c1-1 2.800-1.500 3.500-1s.2 2.500-.8 3.500L14 12.500l.5 7L13 21l-2.500-7.500zM10.500 13.500L6.500 17.500l-2.500-.5 3 3 .5 1-.5-2.500"/>'
+  };
+  const svg = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ikon[n]}</svg>`;
+  /* Obi logosunun işareti; mevcut logodan yeniden çizildi. */
+  const isaret = (c = 'currentColor', c2 = c) => `<svg class="isaret" viewBox="0 0 425 300" aria-hidden="true"><path fill="${c}" d="M306 5H130C55 14 5 75 5 150s45 134 112 146h308l-21-41H128C72 244 43 206 43 150S72 60 128 50h200z"/><path fill="${c2}" d="M198 62h60l18 46h-48zM237 130h123l23 42H237zM228 188h46l-23 46h-54z"/></svg>`;
+
+  /* Ülke simgeleri: tek renk, 100×100 */
+  const kemer = (x, y, w, h) => `M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}z`;
+  const kol = `<path d="M49 47V10h9v28h-7v9z"/>`;
+  const simgeler = {
+    nl: `<path fill-rule="evenodd" d="M37 96l5-42h16l5 42zM${'47 96v-9a3 3 0 0 1 6 0v9z'}M47.500 66h5v6h-5z"/><path d="M41 53c1-7 4-11 9-11s8 4 9 11z"/><g class="kanat">${[18, 108, 198, 288].map(a => `<g transform="rotate(${a} 50 47)">${kol}</g>`).join('')}</g>`,
+    de: `<path d="M8 91h84v5H8zM10 43h80v8H10zM22 32h56v10H22zM42 31v-6l5-5 1 4 2-10 2 10 5-2 1 9z"/>${[13, 26, 38, 55, 67, 80].map(x => `<path d="M${x} 52h7v38h-7z"/>`).join('')}`,
+    fr: `<path fill-rule="evenodd" d="M49 5h2l1.500 20L58 50H42l5.500-25zM39 51h22v3.500H39zM41.500 56h17l5 13h-27zM50 58l-5 9h10zM32 70h36v4H32zM35 75h30l18 21H71c-2-11-10-17-21-17s-19 6-21 17H17z"/>`,
+    it: `<path fill-rule="evenodd" d="M6 96V58c0-5 8-8 20-10V32c18-5 46-5 68 2v62z${[...Array(8)].map((_, i) => kemer(11 + i * 10.200, 76, 6, 15)).join('')}${[...Array(8)].map((_, i) => kemer(11 + i * 10.200, 57, 6, 13)).join('')}${[2, 3, 4, 5, 6, 7].map(i => kemer(11 + i * 10.200, 39, 6, 12)).join('')}"/>`,
+    es: `<path fill-rule="evenodd" d="${[[17, 34], [34, 14], [53, 14], [70, 34]].map(([x, y]) => `M${x} 96V${y + 30}C${x} ${y + 12} ${x + 4} ${y + 6} ${x + 6.500} ${y}c2.500 6 6.500 12 6.500 30V96z${[0, 1, 2].map(i => `M${x + 5} ${y + 24 + i * 11}h3v6h-3z`).join('')}`).join('')}M12 80h76v16H12z${kemer(44, 82, 12, 14)}${kemer(24, 85, 7, 11)}${kemer(69, 85, 7, 11)}"/>`,
+    gr: `<path d="M50 24l42 17v4H8v-4zM10 46h80v6H10zM10 86h80v4H10zM6 91h88v5H6z"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${13 + i * 11.300} 53h6v32h-6z"/>`).join('')}`,
+    gb: `<path fill-rule="evenodd" d="M49.200 2h1.600l3.200 14H46zM45 16h10l5 9H40zM38 25h24v17H38zM50 27.500a6 6 0 1 0 .010 0zM40 42h20v54H40zM44 48h2.500v40H44zM48.800 48h2.500v40h-2.500zM53.500 48H56v40h-2.500z"/><path d="M50 29.500v4.500l3 2" fill="none" stroke="currentColor" stroke-width="1.200"/><path d="M61 70h4v-5l2-4 2 4v5h6v-5l2-4 2 4v5h6v-5l2-4 2 4v31H61z"/>`,
+    us: `<path fill-rule="evenodd" d="M49.200 3h1.600v11h2l2 6v8h4v14h5v54H36V42h5V28h4v-8l2-6h2.200zM46 46h2v44h-2zM52 46h2v44h-2z"/><path d="M12 62h12v34H12zM25 52h9v44h-9zM67 56h10v40H67zM78 68h12v28H78zM71 48h2v8h-2z"/>`
+  };
+  const simge = (id, ek = '') => `<svg class="simge" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true" ${ek}>${simgeler[id]}</svg>`;
+
+  const gun = (iso, n = 0) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d + n); };
+  const tarih = (d, o = { day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat('tr-TR', o).format(d);
+  const donem = t => `${tarih(gun(t.cikis))} – ${tarih(gun(t.cikis, t.gece))}`;
+  const para = n => new Intl.NumberFormat('tr-TR').format(n) + ' €';
+  const wa = m => `https://wa.me/${firma.wa}?text=${encodeURIComponent(m)}`;
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)');
+  const buyuk = s => s.toLocaleUpperCase('tr-TR');
+
+  /* Kaydırınca beliren öğeler. JS yoksa içerik zaten görünür. */
+  function belir(sel = '[data-b]') {
+    if (sakin.matches) return;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('gizli'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$(sel).forEach(el => { if (el.getBoundingClientRect().top > innerHeight * .92) { el.classList.add('gizli'); io.observe(el); } });
+  }
+
+  const sosyal = () => firma.sosyal.map(s => `<a class="sosyal" href="${s.url}" target="_blank" rel="noopener" aria-label="${s.ad}">${svg(s.id)}<span>${s.ad}</span></a>`).join('');
+  const sssHtml = () => sss.map(([s, c], i) => `<details name="sss"${i ? '' : ' open'}><summary><span>${s}</span><i aria-hidden="true"></i></summary><p>${c}</p></details>`).join('');
+
+  /* Tur penceresi: tarih, program, kişi sayısı, toplam, WhatsApp ile yer ayırma */
+  let dlg;
+  function turAc(id) {
+    const t = turlar.find(x => x.id === id), u = ulke(t.u); let k = 2;
+    if (!dlg) { dlg = document.createElement('dialog'); dlg.className = 'tur-dlg'; document.body.append(dlg);
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); }
+    dlg.setAttribute('aria-labelledby', 'td-baslik');
+    dlg.innerHTML = `<div class="td"><button class="td-x" aria-label="Kapat">${svg('x')}</button>
+      <header><p class="td-ulke">${u.ad}, ${t.gece} gece ${t.gece + 1} gün</p><h2 id="td-baslik">${t.ad}</h2><p>${t.ozet}</p></header>
+      <ol class="td-rota">${t.rota.map(r => `<li>${r}</li>`).join('')}</ol>
+      <dl><div><dt>Tarih</dt><dd>${donem(t)} 2027</dd></div><div><dt>Vize</dt><dd>${u.tur}</dd></div><div><dt>Fiyata dahil</dt><dd>${dahil.join(', ')}</dd></div></dl>
+      <div class="td-alt"><div class="td-kisi"><span id="td-k">Kişi sayısı</span><div role="group" aria-labelledby="td-k"><button data-k="-1" aria-label="Azalt">−</button><output>2</output><button data-k="1" aria-label="Artır">+</button></div></div>
+      <p class="td-top"><span>Toplam</span><b></b></p>
+      <a class="btn td-al" target="_blank" rel="noopener">Yer ayırt</a><button class="btn2 td-vize">${u.ad} vize evrakları</button></div></div>`;
+    const yaz = () => { $('output', dlg).textContent = k; $('.td-top b', dlg).textContent = para(k * t.fiyat);
+      $('.td-al', dlg).href = wa(`Merhaba, "${t.ad}" turu (${donem(t)} 2027) için ${k} kişilik yer ayırtmak istiyorum.`); };
+    yaz();
+    $$('[data-k]', dlg).forEach(b => b.onclick = () => { k = Math.min(12, Math.max(1, k + +b.dataset.k)); yaz(); });
+    $('.td-x', dlg).onclick = () => dlg.close();
+    $('.td-vize', dlg).onclick = () => { dlg.close(); document.dispatchEvent(new CustomEvent('ulke', { detail: u.id })); $('#vize').scrollIntoView({ behavior: sakin.matches ? 'auto' : 'smooth' }); };
+    dlg.showModal();
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-tur]'); if (b) turAc(b.dataset.tur); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-randevu]'); if (b) { document.dispatchEvent(new CustomEvent('randevu', { detail: b.dataset.randevu })); $('#randevu').scrollIntoView({ behavior: sakin.matches ? 'auto' : 'smooth' }); } });
+
+  /* Randevu formu */
+  const saatler = ['09:30', '10:30', '11:30', '13:30', '14:30', '15:30', '16:30'];
+  function form(el) {
+    const gunler = []; const d = new Date(); d.setHours(0, 0, 0, 0);
+    while (gunler.length < 10) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 && !(d.getMonth() === 0 && d.getDate() === 1)) gunler.push(new Date(d)); }
+    const anahtar = x => `${x.getFullYear()}-${x.getMonth() + 1}-${x.getDate()}`;
+    el.innerHTML = `<form class="rf" novalidate>
+      <fieldset class="rf-ulke"><legend>Hangi ülke?</legend><div class="rf-cip">${ulkeler.map((u, i) => `<label><input type="radio" name="ulke" value="${u.id}"${i ? '' : ' checked'}><span>${u.ad}</span></label>`).join('')}</div></fieldset>
+      <fieldset class="rf-gun"><legend>Hangi gün?</legend><div class="rf-gunler">${gunler.map((g, i) => `<label><input type="radio" name="gun" value="${anahtar(g)}"${i === 1 ? ' checked' : ''}><span><small>${tarih(g, { weekday: 'short' })}</small><b>${g.getDate()}</b><small>${tarih(g, { month: 'short' })}</small></span></label>`).join('')}</div></fieldset>
+      <fieldset class="rf-saat"><legend>Saat kaçta?</legend><div class="rf-cip">${saatler.map((s, i) => `<label><input type="radio" name="saat" value="${s}"${i === 1 ? ' checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>
+      <div class="rf-kisi"><div class="alan"><label for="rf-ad">Ad soyad</label><input id="rf-ad" name="ad" autocomplete="name" required></div>
+      <div class="alan"><label for="rf-tel">Telefon</label><input id="rf-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></div>
+      <div class="alan"><label for="rf-amac">Seyahat amacı</label><select id="rf-amac" name="amac"><option>Turistik</option><option>İş</option><option>Aile ziyareti</option><option>Eğitim</option></select></div></div>
+      <p class="rf-hata" role="alert"></p>
+      <div class="rf-son"><p class="rf-ozet" aria-live="polite"></p><button class="btn" type="submit">Randevu iste</button></div></form>
+      <div class="rf-tamam" tabindex="-1" hidden></div>`;
+    const f = $('form', el), tamam = $('.rf-tamam', el);
+    const oku = () => { const v = Object.fromEntries(new FormData(f)); v.u = ulke(v.ulke); v.g = gunler.find(g => anahtar(g) === v.gun); return v; };
+    const metin = v => `${tarih(v.g, { day: 'numeric', month: 'long', weekday: 'long' })}, ${v.saat}`;
+    const ozet = () => { const v = oku(); $('.rf-ozet', el).innerHTML = `<b>${v.u.ad}</b> vizesi için ${metin(v)}`; el.dispatchEvent(new CustomEvent('degisti', { detail: v })); };
+    f.addEventListener('input', ozet); ozet();
+    document.addEventListener('randevu', e => { const r = $(`input[value="${e.detail}"]`, f); if (r) { r.checked = true; ozet(); } });
+    f.onsubmit = e => { e.preventDefault(); const v = oku(), h = $('.rf-hata', el);
+      const adYok = v.ad.trim().length < 3, telYok = v.tel.replace(/\D/g, '').length < 10;
+      $('#rf-ad').setAttribute('aria-invalid', adYok); $('#rf-tel').setAttribute('aria-invalid', telYok);
+      if (adYok || telYok) { h.textContent = adYok ? 'Adınızı ve soyadınızı yazın.' : 'Telefonu 10 haneli yazın.'; $(adYok ? '#rf-ad' : '#rf-tel').focus(); return; }
+      h.textContent = '';
+      tamam.innerHTML = `<div class="rt-damga" aria-hidden="true">${isaret()}</div><h3>Randevu isteğiniz hazır</h3><p><b>${v.u.ad}</b>, ${metin(v)}</p><p>İsteği WhatsApp’tan gönderin. Danışmanınız ${v.u.temsilci.ad} saati onaylar.</p><div class="rt-dug"><a class="btn" target="_blank" rel="noopener">WhatsApp’tan gönder</a><button class="btn2" type="button">Değiştir</button></div>`;
+      $('h3 ~ p b', tamam).textContent = v.u.ad;
+      $('a', tamam).href = wa(`Merhaba, vize randevusu istiyorum.\nÜlke: ${v.u.ad}\nGün: ${metin(v)}\nAmaç: ${v.amac}\nAd: ${v.ad}\nTelefon: ${v.tel}`);
+      $('button', tamam).onclick = () => { tamam.hidden = true; f.hidden = false; };
+      f.hidden = true; tamam.hidden = false; tamam.focus({ preventScroll: true }); el.dispatchEvent(new CustomEvent('tamam', { detail: v })); };
+  }
+  /* Mobil menü: üst menüdeki bağlantılardan kurulur */
+  addEventListener('DOMContentLoaded', () => { const n = $('.ust nav'); if (!n) return;
+    const b = document.createElement('button'), m = document.createElement('dialog'); b.className = 'mb'; b.setAttribute('aria-label', 'Menüyü aç'); b.innerHTML = '<i></i><i></i>'; n.parentNode.append(b);
+    m.className = 'menu'; m.setAttribute('aria-label', 'Menü'); m.innerHTML = `<button aria-label="Kapat">${svg('x', 30)}</button><nav aria-label="Mobil menü">${n.innerHTML}<a href="#randevu">Randevu al</a></nav><div class="so">${sosyal()}</div>`; document.body.append(m);
+    b.onclick = () => m.showModal(); m.onclick = e => { if (e.target.closest('a,button')) m.close(); }; });
+  /* Evrak onay kutuları tarayıcıda saklanır */
+  const kayit = { oku: id => { try { return new Set(JSON.parse(localStorage.getItem('obi-' + id) || '[]')); } catch { return new Set(); } }, yaz: (id, s) => { try { localStorage.setItem('obi-' + id, JSON.stringify([...s])); } catch {} } };
+
+  return { firma, ulkeler, ulke, evraklar, profiller, turlar, dahil, sss, svg, isaret, simge, simgeler, gun, tarih, donem, para, wa, $, $$, sakin, belir, sosyal, sssHtml, turAc, form, kayit, buyuk };
+})();
+</script>
+<script>{
+const {$,$$,firma:F}=OBI,B=OBI.buyuk;$('#logo').innerHTML=OBI.isaret();
+const HR=' ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789.€',hucre=(n,c)=>`<span class="fl ${c}" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
+const mode={lale:'16 NİSAN'};const kisa=t=>B(OBI.tarih(OBI.gun(t.cikis),{day:'2-digit',month:'short'})).replace('.','');
+$('#tl').innerHTML=OBI.turlar.map(t=>`<button class="st" data-tur="${t.id}" aria-label="${t.ad}, ${OBI.donem(t)}, ${OBI.para(t.fiyat)}">${hucre(13,'d1')}${hucre(7,'d2')}<span class="dt">${t.ad}</span>${hucre(7,'fy')}</button>`).join('');
+/* yaprak pano: her hücre hedef harfe kadar çevrilir */
+const isler=new Set();function yaz(el,s,sag){const h=$$('i',el),n=h.length;s=sag?s.slice(0,n).padStart(n):s.slice(0,n).padEnd(n);h.forEach((c,i)=>{const hd=s[i];for(const x of isler)if(x.c===c)isler.delete(x);if((c.dataset.v||' ')===hd)return;if(OBI.sakin.matches){c.textContent=c.dataset.v=hd;return}isler.add({c,hd,bek:i*1.4|0,kal:5+Math.random()*9|0})})}
+setInterval(()=>{for(const x of isler){if(x.bek-->0)continue;const e=x.c.dataset.v||' ';x.kal--;const y=x.kal<=0?x.hd:HR[Math.random()*HR.length|0];x.c.dataset.o=e;x.c.dataset.v=y;x.c.textContent=y;const a=x.c.classList.contains('a');x.c.classList.toggle('a',!a);x.c.classList.toggle('b',a);if(x.kal<=0){isler.delete(x);setTimeout(()=>x.c.classList.remove('a','b'),130)}}},62);
+const sat=$$('#tl .st');sat.forEach((s,i)=>setTimeout(()=>{const t=OBI.turlar[i],u=OBI.ulke(t.u);yaz($('.d1',s),B(u.sehir));yaz($('.d2',s),kisa(t));yaz($('.fy',s),OBI.para(t.fiyat),1)},150+i*170));
+let don=0;if(!OBI.sakin.matches)setInterval(()=>{if(scrollY>innerHeight||document.hidden)return;const i=don%8,k=(don/8|0)%2,t=OBI.turlar[i],u=OBI.ulke(t.u);yaz($('.d1',sat[i]),B(k?u.sehir:u.ad));don++},1500);
+const dz=['Taksim',...OBI.ulkeler.map(u=>u.sehir)].map(x=>`<span>${x}${OBI.svg('sag',26)}</span>`).join('');$('#bant').innerHTML=dz+dz+dz+dz;
+/* kapılar */
+let pr='calisan',acik=null;const kod={nl:'NL',de:'DE',fr:'FR',it:'IT',es:'ES',gr:'GR',gb:'GB',us:'US'};
+$('#kp').innerHTML=OBI.ulkeler.map(u=>`<div class="kapi" id="k-${u.id}"><h3><button class="lv" aria-expanded="false" aria-controls="o-${u.id}"><span class="no" aria-hidden="true">${kod[u.id]}</span><strong>${u.ad}</strong><span class="tr">${u.tur} vizesi</span><span class="isr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></span></button></h3><div class="ac" id="o-${u.id}"><div><i class="cam"></i><i class="cam"></i><div class="oda"></div></div></div></div>`).join('');
+function oda(id){const u=OBI.ulke(id),g=OBI.evraklar(id,pr),k=OBI.kayit.oku(id),t=u.temsilci,o=$(`#o-${id} .oda`);
+  o.innerHTML=`<div class="o-ust"><p>${u.not}</p><div class="sek" role="group" aria-label="Mesleğiniz">${OBI.profiller.map(([i,a])=>`<button data-p="${i}" aria-pressed="${i===pr}">${a}</button>`).join('')}</div></div><div class="gr">${g.map(x=>`<div><h4>${x.g}</h4>${x.m.map(([b,s])=>`<label class="ev"><input type="checkbox" value="${b}"${k.has(b)?' checked':''}><span><b>${b}</b><small>${s}</small></span></label>`).join('')}</div>`).join('')}</div>
+  <div class="tem"><span class="bi" aria-hidden="true">i</span><div><h4>${t.ad}</h4><p>${u.ad} vize danışmanı. ${t.dil}</p></div><ul><li><a href="${F.telHref}">${OBI.svg('tel')}${F.tel}</a></li><li><a href="${OBI.wa(`Merhaba, ${u.ad} vizesi hakkında bilgi almak istiyorum.`)}" target="_blank" rel="noopener">${OBI.svg('whatsapp')}WhatsApp</a></li><li><a href="mailto:${F.mail}">${OBI.svg('mail')}${F.mail}</a></li></ul><button class="btn" data-randevu="${id}">Randevu al</button></div>`;
+  $$('.ev input',o).forEach(c=>c.onchange=()=>{c.checked?k.add(c.value):k.delete(c.value);OBI.kayit.yaz(id,k)});$$('[data-p]',o).forEach(b=>b.onclick=()=>{pr=b.dataset.p;oda(id);$(`[data-p=${pr}]`,o).focus()})}
+function ac(id,kay){const es=acik;if(es){$('#k-'+es).classList.remove('on');$('#k-'+es+' .lv').setAttribute('aria-expanded',false)}if(es===id&&!kay){acik=null;return}acik=id;oda(id);$('#k-'+id).classList.add('on');$('#k-'+id+' .lv').setAttribute('aria-expanded',true);
+  if(kay)setTimeout(()=>$('#k-'+id).scrollIntoView({behavior:OBI.sakin.matches?'auto':'smooth'}),850)}
+$('#kp').onclick=e=>{const b=e.target.closest('.lv');if(b)ac(b.closest('.kapi').id.slice(2))};document.addEventListener('ulke',e=>ac(e.detail,1));ac('nl');
+/* biniş kartı koçanı canlı dolar */
+const fe=$('#form'),kc=$('#koc');const doldur=v=>{$('.kd',kc).textContent=v.u.kod;$('.k1',kc).textContent=v.u.ad;$('.k2',kc).textContent=OBI.tarih(v.g,{day:'numeric',month:'long',weekday:'long'});$('.k3',kc).textContent=v.saat;$('.k4',kc).textContent=v.ad.trim()||'Adınız';let x=0,o='',s=[...(v.ulke+v.gun+v.saat+v.ad)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);while(x<98){s=(s*1103515245+12345)>>>0;const w=.5+(s>>>16)%4*.45;o+=`<rect x="${x}" width="${w}" height="10"/>`;x+=w+.5+(s>>>20)%3*.4}$('.brk',kc).innerHTML=o};
+fe.addEventListener('degisti',e=>{kc.classList.remove('kop');doldur(e.detail)});fe.addEventListener('tamam',()=>kc.classList.add('kop'));OBI.form(fe);fe.addEventListener('click',e=>{if(e.target.closest('.rf-tamam button'))kc.classList.remove('kop')});
+$('#sl').innerHTML=OBI.sssHtml();$('#so').innerHTML=OBI.sosyal();const sg=`<span class="isr">${OBI.svg('sag',30)}</span>`;
+$('#il').innerHTML=`<a href="${F.telHref}"><span class="isr">${OBI.svg('tel',30)}</span>${F.tel}${sg}</a><a href="https://wa.me/${F.wa}" target="_blank" rel="noopener"><span class="isr">${OBI.svg('whatsapp',30)}</span>${F.gsm}${sg}</a><a href="mailto:${F.mail}"><span class="isr">${OBI.svg('mail',30)}</span>${F.mail}${sg}</a><a href="${F.harita}" target="_blank" rel="noopener"><span class="isr">${OBI.svg('ucak',30)}</span>${F.adres}${sg}</a>`;OBI.belir();
+}</script></body></html>
